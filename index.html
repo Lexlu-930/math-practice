@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>數學期末練習</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="數學練習">
+<meta name="theme-color" content="#ffd23f">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171a33);--ink:light-dark(#1d2350,#f3f1e6);--mut:light-dark(#5a5f80,#b3b6d0);--sun:light-dark(#ffd23f,#e0ae1c);--onsun:#1d2350;--red:light-dark(#d93a1c,#ff8a6b);--redbg:#d93a1c;--blue:light-dark(#2657d9,#8fb0ff);--line:light-dark(#d5d8e6,#3b406a);--soft:light-dark(#fff6d6,#242848);--ok:light-dark(#11734b,#6fdca8);--grid:light-dark(#e3e8f7,#2a2f57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,.q,.sol,.opt{font-family:"LXGW WenKai TC","Kaiti TC","BiauKai",serif}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0}h2{font-size:26px;line-height:1.2;margin:0 0 12px}
+p{margin:0}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 18px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--redbg);border-color:var(--redbg);color:#fff;font-weight:700;font-size:19px;min-height:56px}
+[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+.mut{color:var(--mut);font-size:15px}
+/* 首頁 */
+.top{background:var(--sun);color:var(--onsun);overflow:hidden}
+.top .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:20px}
+.top .t{padding-block:36px}.top p{margin-top:10px;max-width:26em}
+.top svg{width:100%;display:block;align-self:end}
+.kids{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.kids button{background:transparent;border-color:var(--onsun);font-size:19px;min-height:56px}
+.kids [aria-pressed=true]{background:var(--onsun);color:#fff}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;padding-block:30px}
+#units{display:grid}
+#units button{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px;background:none;color:var(--ink);font-weight:400}
+#units i{width:28px;height:28px;border:2px solid var(--mut);border-radius:8px;display:grid;place-items:center}
+#units [aria-pressed=true] i{background:var(--blue);border-color:var(--blue)}
+#units [aria-pressed=true] i::after{content:"";width:7px;height:13px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(42deg) translate(-1px,-2px)}
+#units b{font-size:18px}
+.bar{display:block;height:8px;background:var(--grid);border-radius:4px;margin-top:6px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue)}
+.set{display:grid;gap:18px;align-content:start}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.seg button{flex:1 1 60px;padding-inline:8px}
+.acts{display:grid;gap:10px}
+.rec{background:var(--soft);padding-block:30px 50px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}.nums b{display:block;font-size:36px;line-height:1.15}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;min-height:48px}
+details ul{margin:0 0 14px;padding-left:1.2em}details li{margin-bottom:10px}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.name input{font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);width:9em;min-height:48px}
+/* 作答 */
+#quiz{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
+.hd{background:var(--sun);color:var(--onsun)}.hd .w{display:flex;align-items:center;gap:14px;max-width:none;min-height:60px}
+.hd button{background:transparent;border-color:var(--onsun);min-height:44px}
+.dots{display:flex;gap:4px;flex:1}.dots i{flex:1;height:10px;border-radius:5px;background:#1d235033}.dots .o{background:#11734b}.dots .x{background:var(--redbg)}.dots .n{background:var(--onsun)}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.left{padding:20px max(16px,2.4vw) 28px;display:grid;gap:16px;align-content:start}
+.q{font-size:25px;line-height:1.75}
+.fig svg{display:block;width:100%;max-width:380px;margin:auto}
+.f{fill:light-dark(#ffe48a,#b98d12);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.wf{fill:var(--bg)}
+.fig .w{fill:var(--bg);stroke:var(--ink);stroke-width:2;max-width:none;padding:0;margin:0}.l{stroke:var(--ink);stroke-width:2;fill:none}.d{stroke:var(--red);stroke-width:2;stroke-dasharray:6 5}.p{fill:var(--ink)}
+.fig text{fill:var(--ink);font:600 16px "Noto Sans TC","PingFang TC",sans-serif}
+.fr{display:inline-flex;align-items:center;vertical-align:middle;gap:3px;margin-inline:2px}.fr>span{display:inline-grid;text-align:center;line-height:1.15;font-size:.86em}.fr>span>span:first-child{border-bottom:2px solid;padding-inline:5px}
+.ans{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:21px}
+.box{min-width:76px;min-height:52px;border:2px solid var(--mut);background:var(--bg);font-size:25px;padding:2px 12px;border-radius:10px;color:var(--ink);font-weight:500}
+.box.on{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 30%,transparent)}
+.fin{display:grid;gap:5px}.fin hr{width:100%;border:0;border-top:3px solid var(--ink);margin:0}
+.box:disabled,.opt:disabled{opacity:1;border-color:var(--line)}
+.box small{color:var(--mut);font-size:14px;font-weight:400}
+.opts{display:grid;gap:10px;width:100%}.opt{text-align:left;font-size:21px;min-height:56px}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pad button{font-size:23px;font-weight:500;min-height:54px;padding:0}
+.pad .sub{grid-column:span 4}
+.msg{padding:14px 18px;border-radius:12px;background:var(--soft)}.msg b{font-size:21px}.good b{color:var(--ok)}.no b{color:var(--red)}
+.sol{font-size:20px;margin:8px 0 0;padding-left:1.3em}.sol li{margin-bottom:4px}
+.paper{position:relative;border-left:1px solid var(--line);min-height:320px;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.paper canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.tools{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:1}.paper>.mut{position:absolute;top:22px;left:16px;pointer-events:none}
+/* 結果 */
+#done .top .w{grid-template-columns:minmax(0,1fr) auto;align-items:center}.score{font-size:clamp(64px,14vw,120px);line-height:1;font-weight:700;padding-block:26px}
+#rev{list-style:none;margin:0;padding:24px 0}#rev>li{border-bottom:1px solid var(--line);padding:16px 0}#rev .q{font-size:21px}#rev .fig svg{max-width:280px;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}.play{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(320px,1fr)}.paper{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:560px){.top .w{grid-template-columns:minmax(0,1fr)}.top .t{padding-bottom:0}.q{font-size:22px}.nums b{font-size:28px}}
+</style></head><body>
+
+<div id="home">
+  <header class="top"><div class="w">
+    <div class="t"><h1>數學期末練習</h1><p>選好名字和單元，就可以開始。每次的數字都不一樣。</p><div class="kids" id="kids"></div></div>
+    <svg viewBox="0 0 520 300" aria-hidden="true">
+      <g stroke="#1d2350" stroke-width="1" opacity=".13"><path d="M0 30H520M0 70H520M0 110H520M0 150H520M0 190H520M0 230H520M0 270H520M20 0V300M60 0V300M100 0V300M140 0V300M180 0V300M220 0V300M260 0V300M300 0V300M340 0V300M380 0V300M420 0V300M460 0V300M500 0V300"/></g>
+      <path d="M20 300L100 150H220L280 300Z" fill="#fff"/><path d="M100 150V300H20Z" fill="#e9e6da"/>
+      <path d="M100 150V300" stroke="#d93a1c" stroke-width="4" stroke-dasharray="10 8"/>
+      <g transform="translate(-16 -8)"><path d="M410 190V300A110 110 0 1 1 520 190Z" fill="#2657d9"/><path d="M410 300V190H520A110 110 0 0 1 410 300Z" fill="#d93a1c" transform="translate(10 6)"/>
+      <path d="M410 80A110 110 0 0 1 520 190H410Z" fill="#4a78ee"/></g>
+      <path d="M205 60V150A48 16 0 0 0 301 150V60Z" fill="#1d2350"/><path d="M270 73V164A48 16 0 0 0 301 150V60Z" fill="#11163a"/><ellipse cx="253" cy="60" rx="48" ry="16" fill="#4c548f"/>
+      <path d="M60 130L120 30L160 130Z" fill="#d93a1c"/><path d="M120 30L160 130H112Z" fill="#b32a10"/>
+    </svg>
+  </div></header>
+  <div class="w main">
+    <section><h2>要練哪些單元？</h2><div id="units"></div></section>
+    <section class="set">
+      <div><h2>難度</h2><div class="seg" id="lv"></div></div>
+      <div><h2>題數</h2><div class="seg" id="cnt"></div></div>
+      <div class="acts"><button class="go" id="start">開始練習</button><button id="exam">模擬考：20 題計時，寫完一起批改</button><button id="again">錯題再練</button><p class="mut" id="againNote"></p></div>
+    </section>
+  </div>
+  <section class="rec"><div class="w"><h2 id="recT">練習紀錄</h2><div class="nums" id="nums"></div><div id="log"></div>
+    <div class="name"><label for="nm">顯示的名字</label><input id="nm" maxlength="10" autocomplete="off"><button id="nmSave">儲存名字</button></div>
+    <p class="mut" id="sync" style="margin-top:14px"></p></div></section>
+</div>
+
+<div id="quiz" hidden>
+  <header class="hd"><div class="w"><button id="quit">結束</button><div class="dots" id="dots"></div><span id="pos"></span><span id="clock"></span></div></header>
+  <div class="play">
+    <main class="left"><p class="mut" id="tag"></p><div class="q" id="q"></div><div class="fig" id="fig"></div><div class="ans" id="ans"></div><div id="msg" role="status"></div><div class="pad" id="pad"></div></main>
+    <aside class="paper" id="paper"><span class="mut">計算紙</span><div class="tools"><button id="undo">上一步</button><button id="wipe">擦掉</button></div><canvas id="cv" aria-label="手寫計算紙"></canvas></aside>
+  </div>
+</div>
+
+<div id="done" hidden>
+  <header class="top"><div class="w"><div class="t"><h1 id="dT"></h1><p id="dS"></p><div class="row"><button class="go" id="dWrong">再練錯的題型</button><button id="dHome" style="background:transparent;border-color:var(--onsun)">回首頁</button></div></div><div class="score" id="score"></div></div></header>
+  <div class="w"><ol id="rev"></ol></div>
+</div>
+
+<script src="engine.js"></script>
+<script>{
+const M = MathGen, $ = i => document.getElementById(i), KEY = 'mathp1';
+const LV = ['基礎', '習作', '進階', '混合'], CNT = [5, 10, 20];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fmt = s => esc(s).replace(/-/g, '−').replace(/=/g, '＝').replace(/\{(?:(\d+) )?(\d+)\/(\d+)\}/g, (_, w, n, d) => `<span class="fr">${w || ''}<span><span>${n}</span><span>${d}</span></span></span>`);
+const html = (e, h) => { e.innerHTML = h; };
+let S = { kid: '5', lv: 3, cnt: 10, pick: { 5: null, 6: null }, names: { 5: '五年級', 6: '六年級' }, ses: {}, dirty: {} };
+try { S = Object.assign(S, window.savedRecords || JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+const save = () => {
+  const j = JSON.stringify(S);
+  try { localStorage.setItem(KEY, j); } catch {}
+  try { webkit.messageHandlers.store.postMessage(j); } catch {} // iPad App 版：另存成檔案
+};
+let run = null, view = 'home', db = null, tick = 0;
+
+// ---------- 雲端同步：一次練習存成一份，不同裝置不會互相蓋掉 ----------
+let busy = false;
+async function push() {
+  if (!db || busy) return; busy = true;
+  try { for (const id of Object.keys(S.dirty)) { const v = JSON.stringify(S.dirty[id]); const body = id.startsWith('kid') ? { name: S.names[id.slice(3)] } : S.ses[id];
+      if (body) await db.doc((id.startsWith('kid') ? 'kids/' : 'sessions/') + id).set(JSON.parse(JSON.stringify(body)));
+      if (JSON.stringify(S.dirty[id]) === v) delete S.dirty[id]; }
+    save(); sync('紀錄已存到雲端，換一台平板登入同一個帳號也看得到。'); }
+  catch { sync('紀錄先存在這台平板，連上網路後會自動上傳。'); }
+  busy = false;
+}
+const mark = id => { S.dirty[id] = Date.now(); save(); push(); };
+const sync = t => { $('sync').textContent = t; };
+sync('紀錄存在這台平板。');
+(async () => {
+  try { db = window.claude && await claude.use('db'); } catch {}
+  if (!db) return;
+  try {
+    db.collection('sessions').orderBy('t', 'desc').limit(400).onSnapshot(s => { s.docs.forEach(d => { if (!S.dirty[d.id]) S.ses[d.id] = d.data(); }); save(); if (view === 'home') home(); }, () => sync('紀錄先存在這台平板。'));
+    db.collection('kids').onSnapshot(s => { s.docs.forEach(d => { const g = d.id.slice(3), n = d.data().name; if ((g === '5' || g === '6') && n && !S.dirty[d.id]) S.names[g] = String(n).slice(0, 10); }); save(); if (view === 'home' && document.activeElement !== $('nm')) home(); }, () => {});
+  } catch {}
+  push();
+})();
+addEventListener('online', push);
+
+// ---------- 統計 ----------
+const mine = () => Object.values(S.ses).filter(s => s && s.kid === S.kid && Array.isArray(s.items)).sort((a, b) => a.t - b.t);
+function stats() {
+  const u = {}, need = {};
+  for (const s of mine()) for (const i of s.items) { const k = String(i.k), id = k.split('/')[0]; (u[id] = u[id] || [0, 0])[1]++; if (i.ok) { u[id][0]++; if (need[k]) need[k]--; } else need[k] = 2; }
+  return { u, weak: Object.keys(need).filter(k => need[k] > 0 && M.byId[k.split('/')[0]]) };
+}
+const units = () => M.UNITS.filter(u => u.g === +S.kid);
+const picked = () => S.pick[S.kid] || units().map(u => u.id);
+const mmss = s => Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒';
+
+// ---------- 首頁 ----------
+function home() {
+  const st = stats(), sel = picked();
+  html($('kids'), ['5', '6'].map(g => `<button data-g="${g}" aria-pressed="${S.kid === g}">${esc(S.names[g])}（${g === '5' ? '五上' : '六上'}）</button>`).join(''));
+  html($('units'), units().map(u => { const [o, t] = st.u[u.id] || [0, 0], p = t ? Math.round(o / t * 100) : 0; return `<button data-u="${u.id}" aria-pressed="${sel.includes(u.id)}"><i></i><span><b>第 ${u.n} 單元　${u.t}</b><span class="bar"><span style="width:${p}%"></span></span></span><span class="mut">${t ? `答對 ${p}%` : '還沒練'}</span></button>`; }).join(''));
+  html($('lv'), LV.map((t, i) => `<button data-l="${i}" aria-pressed="${S.lv === i}">${t}</button>`).join(''));
+  html($('cnt'), CNT.map(n => `<button data-n="${n}" aria-pressed="${S.cnt === n}">${n} 題</button>`).join(''));
+  $('start').disabled = $('exam').disabled = !sel.length;
+  $('again').disabled = !st.weak.length; $('again').textContent = st.weak.length ? `錯題再練（${st.weak.length} 種題型）` : '錯題再練';
+  $('againNote').textContent = st.weak.length ? '同一種題型換數字再出，連續答對 2 次就會移除。' : '目前沒有需要再練的錯題。';
+  const all = mine(), n = all.reduce((a, s) => a + s.items.length, 0), ok = all.reduce((a, s) => a + s.items.filter(i => i.ok).length, 0), today = new Date().toDateString();
+  $('recT').textContent = S.names[S.kid] + '的練習紀錄';
+  html($('nums'), [[all.filter(s => new Date(s.t).toDateString() === today).reduce((a, s) => a + s.items.length, 0), '今天寫的題數'], [n, '總題數'], [n ? Math.round(ok / n * 100) + '%' : '—', '答對率']].map(x => `<div><b>${x[0]}</b><span class="mut">${x[1]}</span></div>`).join(''));
+  html($('log'), all.length ? all.slice(-30).reverse().map(s => { const d = new Date(s.t), bad = s.items.filter(i => !i.ok); return `<details><summary>${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}　${esc(s.mode)}　答對 ${s.items.length - bad.length}／${s.items.length} 題　<span class="mut">${mmss(+s.sec || 0)}</span></summary>${bad.length ? '<ul>' + bad.map(i => `<li>${fmt(i.q)}<br><span class="mut">寫的答案：${fmt(i.me)}　正確答案：${fmt(i.an)}</span></li>`).join('') + '</ul>' : '<p class="mut" style="padding-bottom:12px">這次全部答對。</p>'}</details>`; }).join('') : '<p class="mut">寫完第一回練習後，這裡會列出每次的成績和錯題。</p>');
+  if (document.activeElement !== $('nm')) $('nm').value = S.names[S.kid];
+}
+const on = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) f(b.dataset, b); });
+on('kids', d => { S.kid = d.g; save(); home(); });
+on('units', d => { const p = picked(), i = p.indexOf(d.u); S.pick[S.kid] = i < 0 ? [...p, d.u] : p.filter(x => x !== d.u); save(); home(); });
+on('lv', d => { S.lv = +d.l; save(); home(); });
+on('cnt', d => { S.cnt = +d.n; save(); home(); });
+on('nmSave', () => { const v = $('nm').value.trim(); if (!v) return; S.names[S.kid] = v; $('nm').blur(); mark('kid' + S.kid); home(); });
+on('start', () => begin(M.build(picked(), S.lv, S.cnt), LV[S.lv] + '練習', false));
+on('exam', () => begin(M.build(picked(), 3, 20), '模擬考', true));
+const retry = keys => begin(Array.from({ length: Math.min(10, Math.max(5, keys.length)) }, (_, i) => M.make(keys[i % keys.length])), '錯題再練', false);
+on('again', () => retry(stats().weak.sort(() => Math.random() - .5)));
+
+// ---------- 作答 ----------
+function begin(qs, mode, exam) {
+  run = { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kid: S.kid, mode, exam, qs, i: 0, sec: 0, in: qs.map(q => q.a.map(f => Array(M.boxes(f)).fill(''))), st: qs.map(() => ''), hint: false };
+  go('quiz'); draw();
+}
+function go(v) { view = v; for (const x of ['home', 'quiz', 'done']) $(x).hidden = x !== v; scrollTo(0, 0); clearInterval(tick); if (v === 'quiz') { size(); tick = setInterval(() => { if (!document.hidden) { run.sec++; clock(); } }, 1000); } if (v === 'home') home(); }
+const clock = () => { $('clock').textContent = run.exam ? Math.floor(run.sec / 60) + ':' + String(run.sec % 60).padStart(2, '0') : ''; };
+let act = [0, 0];
+function draw() {
+  const q = run.qs[run.i], [u, l] = q.key.split('/'), un = M.byId[u];
+  act = [0, q.a[0].k === 'frac' ? 1 : 0]; run.hint = false;
+  $('tag').textContent = `第 ${un.n} 單元　${un.t}　${LV[l]}`;
+  html($('q'), fmt(q.q)); html($('fig'), q.fig ? q.fig + '<p class="mut" style="text-align:center">圖形僅供參考，以標示的數字為準</p>' : '');
+  html($('msg'), ''); strokes = []; ink(); dots(); clock(); boxes(); pad(); scrollTo(0, 0);
+}
+function dots() { $('pos').textContent = `${run.i + 1}／${run.qs.length}`; html($('dots'), run.st.map((s, i) => `<i class="${!run.exam && s ? (s === 'ok' ? 'o' : 'x') : i === run.i || run.exam && s ? 'n' : ''}"></i>`).join('')); }
+function boxes() {
+  const q = run.qs[run.i], v = run.in[run.i], lock = !!run.st[run.i];
+  const b = (f, i, ph) => `<button class="box ${!lock && act[0] === f && act[1] === i ? 'on' : ''}" data-f="${f}" data-i="${i}" ${lock ? 'disabled' : ''} aria-label="${ph || '答案'}">${esc(v[f][i]) || (ph ? `<small>${ph}</small>` : '&nbsp;')}</button>`;
+  html($('ans'), q.a.map((f, n) => f.k === 'mc' ? `<div class="opts">${f.o.map((o, i) => `<button class="opt" data-o="${i}" aria-pressed="${v[n][0] === String(i)}" ${lock ? 'disabled' : ''}>${fmt(o)}</button>`).join('')}</div>` : (f.k === 'frac' ? b(n, 0, '整數') + `<span class="fin">${b(n, 1, '分子')}<hr>${b(n, 2, '分母')}</span>` : f.k === 'ratio' ? b(n, 0, '前項') + '：' + b(n, 1, '後項') : b(n, 0)) + `<span>${esc(f.u || '')}</span>`).join(''));
+}
+function pad() {
+  const q = run.qs[run.i], mc = q.a[0].k === 'mc', done = run.st[run.i];
+  if (done) return html($('pad'), `<button class="go sub" data-k="next">${run.i + 1 < run.qs.length ? '下一題' : '看成績'}</button>`);
+  const k = ['7', '8', '9', '退格', '4', '5', '6', '清除', '1', '2', '3', '.', '0', '下一格'];
+  html($('pad'), (mc ? '' : k.map(x => x === '下一格' ? (M.boxes(q.a[0]) > 1 ? `<button data-k="tab" style="grid-column:span 3;font-size:19px">下一格</button>` : '') : `<button data-k="${x}" ${x === '0' && M.boxes(q.a[0]) < 2 ? 'style="grid-column:span 4"' : /[退清]/.test(x) ? 'style="font-size:18px"' : ''}>${x}</button>`).join('')) + `<button class="go sub" data-k="ok">${run.exam ? '確定，下一題' : '對答案'}</button>`);
+}
+function type(k) {
+  if (!run || view !== 'quiz') return;
+  const q = run.qs[run.i], v = run.in[run.i], [f, i] = act;
+  if (k === 'next') return next();
+  if (k === 'ok') return run.st[run.i] ? next() : check();
+  if (run.st[run.i] || q.a[0].k === 'mc') return;
+  if (k === 'tab') act = [f, (i + 1) % M.boxes(q.a[f])];
+  else if (k === '退格') v[f][i] = v[f][i].slice(0, -1);
+  else if (k === '清除') v[f] = v[f].map(() => '');
+  else if (v[f][i].length < 10 && !(k === '.' && (v[f][i].includes('.') || q.a[f].k !== 'num'))) v[f][i] += k === '.' && !v[f][i] ? '0.' : k;
+  boxes();
+}
+on('pad', d => type(d.k));
+on('ans', d => { if (run.st[run.i]) return; if (d.o != null) run.in[run.i][0][0] = d.o; else act = [+d.f, +d.i]; boxes(); });
+addEventListener('keydown', e => { if (view !== 'quiz' || e.metaKey || e.ctrlKey) return; const k = /^[\d.]$/.test(e.key) ? e.key : { Backspace: '退格', Enter: 'ok', Tab: 'tab' }[e.key]; if (!k || e.key === 'Tab' && M.boxes(run.qs[run.i].a[0]) < 2) return; e.preventDefault(); type(k); });
+function check() {
+  const q = run.qs[run.i], g = q.a.map((f, n) => M.grade(f, run.in[run.i][n]));
+  const note = t => html($('msg'), `<div class="msg"><b>${t}</b></div>`);
+  if (g.includes('empty')) return note('還沒寫完喔，把答案填好再送出。');
+  if (!run.exam && g.includes('reduce') && !g.includes('bad') && !run.hint) { run.hint = true; return note(q.a[0].k === 'ratio' ? '比是對的，再化成最簡單整數比。' : '數字是對的，再整理成最簡分數或帶分數。'); }
+  run.st[run.i] = g.every(x => x === 'ok') ? 'ok' : g.includes('bad') ? 'bad' : 'reduce';
+  store();
+  if (run.exam) return next();
+  const ok = run.st[run.i] === 'ok';
+  html($('msg'), `<div class="msg ${ok ? 'good' : 'no'}"><b>${ok ? '答對了！' : run.st[run.i] === 'reduce' ? '還沒化到最簡' : '再看一次'}</b>${ok ? '' : `<br>正確答案：${fmt(M.show(q.a[0]))}`}<ol class="sol">${q.s.map(s => `<li>${fmt(s)}</li>`).join('')}</ol></div>`);
+  dots(); boxes(); pad(); $('msg').scrollIntoView({ block: 'nearest' });
+}
+function store() {
+  const items = run.qs.flatMap((q, i) => run.st[i] ? [run.st[i] === 'ok' ? { k: q.key, ok: 1 } : { k: q.key, ok: 0, q: q.q + (q.fig ? '（有附圖）' : ''), me: M.showIn(q.a[0], run.in[i][0]), an: M.show(q.a[0]) }] : []);
+  if (items.length) { S.ses[run.id] = { kid: run.kid, t: S.ses[run.id] ? S.ses[run.id].t : Date.now(), mode: run.mode, sec: run.sec, items }; mark(run.id); }
+}
+function next() { if (run.i + 1 < run.qs.length) { run.i++; draw(); } else finish(); }
+function finish() {
+  store(); const n = run.st.filter(Boolean).length; if (!n) return go('home');
+  const ok = run.st.filter(s => s === 'ok').length, bad = [...new Set(run.qs.filter((q, i) => run.st[i] && run.st[i] !== 'ok').map(q => q.key))];
+  $('dT').textContent = ok === n ? '全部答對！' : `答對 ${ok} 題，錯 ${n - ok} 題`;
+  $('dS').textContent = `${S.names[run.kid]}　${run.mode}　共 ${n} 題，花了 ${mmss(run.sec)}`; $('score').textContent = Math.round(ok / n * 100);
+  $('dWrong').hidden = !bad.length; $('dWrong').onclick = () => retry(bad);
+  html($('rev'), run.qs.map((q, i) => run.st[i] && run.st[i] !== 'ok' ? `<li><p class="mut">第 ${i + 1} 題</p><div class="q">${fmt(q.q)}</div><div class="fig">${q.fig}</div><p>寫的答案：${fmt(M.showIn(q.a[0], run.in[i][0]))}${run.st[i] === 'reduce' ? '（沒有化到最簡）' : ''}　<b>正確答案：${fmt(M.show(q.a[0]))}</b></p><ol class="sol">${q.s.map(s => `<li>${fmt(s)}</li>`).join('')}</ol></li>` : '').join(''));
+  go('done');
+}
+on('quit', finish); on('dHome', () => go('home'));
+
+// ---------- 計算紙（用過觸控筆後，手掌碰到不會畫線） ----------
+let strokes = [], cur = null, pen = false; const cv = $('cv'), cx = cv.getContext('2d');
+function ink() { const c = getComputedStyle(cv).color, r = devicePixelRatio || 1; cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.strokeStyle = cx.fillStyle = c; cx.lineWidth = 2.6; cx.lineCap = cx.lineJoin = 'round'; for (const s of strokes) { cx.beginPath(); s.forEach((p, i) => i ? cx.lineTo(...p) : cx.moveTo(...p)); if (s.length === 1) cx.lineTo(s[0][0] + .1, s[0][1]); cx.stroke(); } }
+function size() { const b = cv.getBoundingClientRect(), r = devicePixelRatio || 1; if (!b.width) return; const w = Math.round(b.width * r), h = Math.round(b.height * r); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } ink(); }
+const ro = new ResizeObserver(size); ro.observe($('paper'));
+const at = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+cv.addEventListener('pointerdown', e => { if (e.pointerType === 'pen') pen = true; if (pen && e.pointerType === 'touch' || cur) return; try { cv.setPointerCapture(e.pointerId); } catch {} cur = { id: e.pointerId, s: [at(e)] }; strokes.push(cur.s); ink(); });
+cv.addEventListener('pointermove', e => { if (!cur || e.pointerId !== cur.id) return; const a = cur.s[cur.s.length - 1], b = at(e); cur.s.push(b); cx.beginPath(); cx.moveTo(...a); cx.lineTo(...b); cx.stroke(); });
+for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { if (cur && e.pointerId === cur.id) cur = null; });
+on('undo', () => { strokes.pop(); ink(); }); on('wipe', () => { strokes = []; ink(); });
+
+// ---------- 網頁更新時，寫到一半的題目會接回來 ----------
+const boot = d => { if (d && d.run && d.view === 'quiz') { run = d.run; go('quiz'); const h = run.st[run.i]; draw(); if (h) { if (run.exam) next(); else pad(); } } else home(); };
+const hot = window.claude && claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ run, view }));
+home(); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+}</script><script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+</script></body></html>
