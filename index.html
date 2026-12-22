@@ -49,7 +49,7 @@ button:disabled{opacity:.45;cursor:default}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}.nums b{display:block;font-size:36px;line-height:1.15}
 details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;min-height:48px}
 details ul{margin:0 0 14px;padding-left:1.2em}details li{margin-bottom:10px}
-.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.name input{font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);width:9em;min-height:48px}
+.wipe{margin-top:18px}.wipe>div{border:2px solid var(--red);border-radius:12px;padding:14px 16px;max-width:560px}.wipe p{margin:0}.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.name input{font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);width:9em;min-height:48px}
 .subs{margin:0 0 24px}.subs button{min-height:60px;font-size:20px;line-height:1.25}.subs small{display:block;font-size:14px;font-weight:400}
 .uh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}.uh h2{margin:0}
 details details{border:0}details details summary{color:var(--blue);font-weight:700;display:inline-block;padding:10px 0}details .fig svg{max-width:280px;margin:8px 0}details .fig table{margin:8px 0}details .sol{margin-bottom:8px}
@@ -114,6 +114,7 @@ table{border-collapse:collapse;font-size:19px;margin:auto;background:var(--bg)}t
   </div>
   <section class="rec"><div class="w"><h2 id="recT">練習紀錄</h2><div class="nums" id="nums"></div><div id="log"></div>
     <div class="name"><label for="nm">顯示的名字</label><input id="nm" maxlength="10" autocomplete="off"><button id="nmSave">儲存名字</button></div>
+    <div class="wipe" id="wipeBox"></div>
     <p class="mut" id="sync" style="margin-top:14px"></p><p class="mut" id="ver"></p></div></section>
 </div>
 
@@ -206,6 +207,13 @@ function home() {
   html($('nums'), [[all.filter(s => new Date(s.t).toDateString() === today).reduce((a, s) => a + s.items.length, 0), '今天寫的題數'], [n, '總題數'], [n ? Math.round(ok / n * 100) + '%' : '—', '答對率']].map(x => `<div><b>${x[0]}</b><span class="mut">${x[1]}</span></div>`).join(''));
   html($('log'), all.length ? all.slice(-30).reverse().map(s => { const d = new Date(s.t), bad = s.items.filter(i => !i.ok); return `<details><summary>${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}　${esc(s.mode)}　答對 ${s.items.length - bad.length}／${s.items.length} 題　<span class="mut">${mmss(+s.sec || 0)}</span></summary>${bad.length ? '<ul>' + bad.map(i => `<li>${fmt(i.q)}<br><span class="mut">寫的答案：${fmt(i.me)}　正確答案：${fmt(i.an)}</span>${how(i)}</li>`).join('') + '</ul>' : '<p class="mut" style="padding-bottom:12px">這次全部答對。</p>'}</details>`; }).join('') : '<p class="mut">寫完第一回練習後，這裡會列出每次的成績和錯題。</p>');
   if (document.activeElement !== $('nm')) $('nm').value = S.names[S.kid];
+  wipeBox(false);
+}
+// 清除紀錄：只清目前選的年級（三科一起），名字、單元設定和另一個年級都不動
+const kidSes = () => Object.keys(S.ses).filter(id => S.ses[id] && S.ses[id].kid === S.kid);
+function wipeBox(ask) {
+  const n = kidSes().length, who = `${esc(S.names[S.kid])}（${S.kid === '5' ? '五上' : '六上'}）`;
+  html($('wipeBox'), db ? '' : ask ? `<div role="alert"><p><b>要清掉 ${who} 的全部練習紀錄嗎？</b></p><p>數學、自然、社會共 ${n} 次練習，錯題也會一起清掉。清掉後無法復原。</p><div class="row" style="margin-top:12px"><button data-w="no">取消</button><button data-w="yes" style="color:var(--red)">確定清除</button></div></div>` : `<button data-w="ask"${n ? '' : ' disabled'}>清除 ${who} 的紀錄</button>`);
 }
 const on = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) f(b.dataset, b); });
 on('kids', d => { S.kid = d.g; save(); home(); });
@@ -214,6 +222,7 @@ $('all').addEventListener('click', () => { S.pick[pk()] = picked().length === un
 on('units', d => { const p = picked(), i = p.indexOf(d.u); S.pick[pk()] = i < 0 ? [...p, d.u] : p.filter(x => x !== d.u); save(); home(); });
 on('lv', d => { S.lv = +d.l; save(); home(); });
 on('cnt', d => { S.cnt = +d.n; save(); home(); });
+on('wipeBox', d => { if (d.w === 'yes') { for (const id of kidSes()) { delete S.ses[id]; delete S.dirty[id]; } save(); home(); } else wipeBox(d.w === 'ask'); });
 on('nmSave', () => { const v = $('nm').value.trim(); if (!v) return; S.names[S.kid] = v; $('nm').blur(); mark('kid' + S.kid); home(); });
 const build = (lv, n) => {
   if (!bank()) return M.build(picked(), lv, n);
@@ -336,7 +345,7 @@ const boot = d => { if (d && d.run && d.view === 'quiz') { run = d.run; go('quiz
 const hot = window.claude && claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ run, view }));
 home(); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }</script><script>
-document.getElementById('ver').textContent = '版本 6';
+document.getElementById('ver').textContent = '版本 7';
 if ('serviceWorker' in navigator) {
   // 有新版就自動換上；作答中不打斷，回到首頁才換
   const sw = navigator.serviceWorker, home = document.getElementById('home'); let had = !!sw.controller, fresh = false;
