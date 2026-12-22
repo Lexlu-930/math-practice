@@ -52,6 +52,7 @@ details ul{margin:0 0 14px;padding-left:1.2em}details li{margin-bottom:10px}
 .name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.name input{font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);width:9em;min-height:48px}
 .subs{margin:0 0 24px}.subs button{min-height:60px;font-size:20px;line-height:1.25}.subs small{display:block;font-size:14px;font-weight:400}
 .uh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}.uh h2{margin:0}
+details details{border:0}details details summary{color:var(--blue);font-weight:700;display:inline-block;padding:10px 0}details .fig svg{max-width:280px;margin:8px 0}details .fig table{margin:8px 0}details .sol{margin-bottom:8px}
 /* 作答 */
 #quiz{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
 .hd{background:var(--sun);color:var(--onsun)}.hd .w{display:flex;align-items:center;gap:14px;max-width:none;min-height:60px}
@@ -84,7 +85,7 @@ table{border-collapse:collapse;font-size:19px;margin:auto;background:var(--bg)}t
 .ord{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center}.ord i{width:34px;height:34px;border:2px solid;border-radius:50%;display:grid;place-items:center;font:700 18px/1 "PingFang TC",sans-serif}
 /* 結果 */
 #done .top .w{grid-template-columns:minmax(0,1fr) auto;align-items:center}.score{font-size:clamp(64px,14vw,120px);line-height:1;font-weight:700;padding-block:26px}
-#rev{list-style:none;margin:0;padding:24px 0}#rev>li{border-bottom:1px solid var(--line);padding:16px 0}#rev .q{font-size:21px}#rev .fig svg{max-width:280px;margin:8px 0}
+#rev{list-style:none;margin:0;padding:24px 0}#rev>li{border-bottom:1px solid var(--line);padding:16px 0}#rev .q{font-size:21px}#rev .fig svg{max-width:280px;margin:8px 0}#rev .fig table{margin:8px 0}#revSeg{max-width:460px;margin-top:24px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 @media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}.play{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(320px,1fr)}.paper{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:560px){.top .w{grid-template-columns:minmax(0,1fr)}.top .t{padding-bottom:0}.q{font-size:22px}.nums b{font-size:28px}}
@@ -126,7 +127,7 @@ table{border-collapse:collapse;font-size:19px;margin:auto;background:var(--bg)}t
 
 <div id="done" hidden>
   <header class="top"><div class="w"><div class="t"><h1 id="dT"></h1><p id="dS"></p><div class="row"><button class="go" id="dWrong">再練錯的題型</button><button id="dHome" style="background:transparent;border-color:var(--onsun)">回首頁</button></div></div><div class="score" id="score"></div></div></header>
-  <div class="w"><ol id="rev"></ol></div>
+  <div class="w"><div class="seg" id="revSeg"></div><ol id="rev"></ol></div>
 </div>
 
 <script src="engine.js"></script>
@@ -184,6 +185,10 @@ const bank = () => S.sub !== 'math', pk = () => bank() ? S.kid + S.sub : S.kid;
 const picked = () => S.pick[pk()] || units().map(u => u.id);
 const mmss = s => Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒';
 
+const steps = s => `<ol class="sol">${s.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>`;
+// 紀錄裡的解答：數學存在紀錄中；自然、社會用題號從題庫找回來。舊的數學紀錄沒有存，就不顯示
+const how = i => { const u = M.byId[String(i.k).split('/')[0]], q = u && u.sub ? M.make(i.k) : i; return q && Array.isArray(q.s) ? `<details><summary>看解答</summary>${q.fig ? `<div class="fig">${q.fig}</div>` : ''}${steps(q.s)}</details>` : ''; };
+
 // ---------- 首頁 ----------
 function home() {
   const st = stats(), sel = picked();
@@ -199,7 +204,7 @@ function home() {
   const all = mine(), n = all.reduce((a, s) => a + s.items.length, 0), ok = all.reduce((a, s) => a + s.items.filter(i => i.ok).length, 0), today = new Date().toDateString();
   $('recT').textContent = S.names[S.kid] + '的' + SUB[S.sub][0] + '練習紀錄';
   html($('nums'), [[all.filter(s => new Date(s.t).toDateString() === today).reduce((a, s) => a + s.items.length, 0), '今天寫的題數'], [n, '總題數'], [n ? Math.round(ok / n * 100) + '%' : '—', '答對率']].map(x => `<div><b>${x[0]}</b><span class="mut">${x[1]}</span></div>`).join(''));
-  html($('log'), all.length ? all.slice(-30).reverse().map(s => { const d = new Date(s.t), bad = s.items.filter(i => !i.ok); return `<details><summary>${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}　${esc(s.mode)}　答對 ${s.items.length - bad.length}／${s.items.length} 題　<span class="mut">${mmss(+s.sec || 0)}</span></summary>${bad.length ? '<ul>' + bad.map(i => `<li>${fmt(i.q)}<br><span class="mut">寫的答案：${fmt(i.me)}　正確答案：${fmt(i.an)}</span></li>`).join('') + '</ul>' : '<p class="mut" style="padding-bottom:12px">這次全部答對。</p>'}</details>`; }).join('') : '<p class="mut">寫完第一回練習後，這裡會列出每次的成績和錯題。</p>');
+  html($('log'), all.length ? all.slice(-30).reverse().map(s => { const d = new Date(s.t), bad = s.items.filter(i => !i.ok); return `<details><summary>${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}　${esc(s.mode)}　答對 ${s.items.length - bad.length}／${s.items.length} 題　<span class="mut">${mmss(+s.sec || 0)}</span></summary>${bad.length ? '<ul>' + bad.map(i => `<li>${fmt(i.q)}<br><span class="mut">寫的答案：${fmt(i.me)}　正確答案：${fmt(i.an)}</span>${how(i)}</li>`).join('') + '</ul>' : '<p class="mut" style="padding-bottom:12px">這次全部答對。</p>'}</details>`; }).join('') : '<p class="mut">寫完第一回練習後，這裡會列出每次的成績和錯題。</p>');
   if (document.activeElement !== $('nm')) $('nm').value = S.names[S.kid];
 }
 const on = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) f(b.dataset, b); });
@@ -275,7 +280,7 @@ function check() {
   dots(); boxes(); pad(); $('msg').scrollIntoView({ block: 'nearest' });
 }
 function store() {
-  const items = run.qs.flatMap((q, i) => run.st[i] ? [run.st[i] === 'ok' ? { k: q.key, ok: 1 } : { k: q.key, ok: 0, q: q.q + (q.fig ? '（有附圖表）' : ''), me: M.showIn(q.a[0], run.in[i][0]), an: M.show(q.a[0]) }] : []);
+  const items = run.qs.flatMap((q, i) => run.st[i] ? [run.st[i] === 'ok' ? { k: q.key, ok: 1 } : { k: q.key, ok: 0, q: q.q + (q.fig ? '（有附圖表）' : ''), me: M.showIn(q.a[0], run.in[i][0]), an: M.show(q.a[0]), ...(run.sub === 'math' ? { s: q.s, fig: q.fig || '' } : {}) }] : []);
   if (items.length) { S.ses[run.id] = { kid: run.kid, sub: run.sub, t: S.ses[run.id] ? S.ses[run.id].t : Date.now(), mode: run.mode, sec: run.sec, items }; mark(run.id); }
 }
 function next() { if (run.i + 1 < run.qs.length) { run.i++; draw(); } else finish(); }
@@ -285,9 +290,16 @@ function finish() {
   $('dT').textContent = ok === n ? '全部答對！' : `答對 ${ok} 題，錯 ${n - ok} 題`;
   $('dS').textContent = `${S.names[run.kid]}　${run.mode}　共 ${n} 題，花了 ${mmss(run.sec)}`; $('score').textContent = Math.round(ok / n * 100);
   $('dWrong').hidden = !bad.length; $('dWrong').onclick = () => retry(bad);
-  html($('rev'), run.qs.map((q, i) => run.st[i] && run.st[i] !== 'ok' ? `<li><p class="mut">第 ${i + 1} 題</p><div class="q">${fmt(q.q)}</div><div class="fig">${q.fig}</div><p>寫的答案：${fmt(M.showIn(q.a[0], run.in[i][0]))}${run.st[i] === 'reduce' ? '（沒有化到最簡）' : ''}　<b>正確答案：${fmt(M.show(q.a[0]))}</b></p><ol class="sol">${q.s.map(s => `<li>${fmt(s)}</li>`).join('')}</ol></li>` : '').join(''));
+  review(!bad.length);
   go('done');
 }
+function review(all) {
+  const n = run.st.filter(Boolean).length, w = run.st.filter(x => x && x !== 'ok').length;
+  html($('revSeg'), `<button data-a="0" aria-pressed="${!all}" ${w ? '' : 'disabled'}>只看錯題（${w}）</button><button data-a="1" aria-pressed="${all}">看全部（${n}）</button>`);
+  html($('rev'), run.qs.map((q, i) => { const t = run.st[i]; if (!t || !all && t === 'ok') return ''; const me = fmt(M.showIn(q.a[0], run.in[i][0]));
+    return `<li><p class="mut">第 ${i + 1} 題　<b class="${t === 'ok' ? 'good' : 'no'}"><b>${t === 'ok' ? '答對' : '答錯'}</b></b></p><div class="q">${fmt(q.q)}</div><div class="fig">${q.fig}</div><p>寫的答案：${me}${t === 'reduce' ? '（沒有化到最簡）' : ''}${t === 'ok' ? '' : `　<b>正確答案：${fmt(M.show(q.a[0]))}</b>`}</p>${steps(q.s)}</li>`; }).join(''));
+}
+on('revSeg', d => review(d.a === '1'));
 on('quit', finish); on('dHome', () => go('home'));
 
 // ---------- 計算紙（用過觸控筆後，手掌碰到不會畫線） ----------
