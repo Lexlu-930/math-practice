@@ -54,7 +54,7 @@ details ul{margin:0 0 14px;padding-left:1.2em}details li{margin-bottom:10px}
 .uh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}.uh h2{margin:0}
 details details{border:0}details details summary{color:var(--blue);font-weight:700;display:inline-block;padding:10px 0}details .fig svg{max-width:280px;margin:8px 0}details .fig table{margin:8px 0}details .sol{margin-bottom:8px}
 /* 作答 */
-#quiz{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
+#quiz{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
 .hd{background:var(--sun);color:var(--onsun)}.hd .w{display:flex;align-items:center;gap:14px;max-width:none;min-height:60px}
 .hd button{background:transparent;border-color:var(--onsun);min-height:44px}
 .dots{display:flex;gap:4px;flex:1}.dots i{flex:1;height:10px;border-radius:5px;background:#1d235033}.dots .o{background:#11734b}.dots .x{background:var(--redbg)}.dots .n{background:var(--onsun)}
@@ -302,15 +302,32 @@ function review(all) {
 on('revSeg', d => review(d.a === '1'));
 on('quit', finish); on('dHome', () => go('home'));
 
-// ---------- 計算紙（用過觸控筆後，手掌碰到不會畫線） ----------
-let strokes = [], cur = null, pen = false; const cv = $('cv'), cx = cv.getContext('2d');
+// ---------- 計算紙（觸控筆優先：筆寫字時和停筆 3 秒內，手掌碰到不會畫線） ----------
+let strokes = [], cur = null, penAt = -1e9; const cv = $('cv'), cx = cv.getContext('2d');
 function ink() { const c = getComputedStyle(cv).color, r = devicePixelRatio || 1; cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.strokeStyle = cx.fillStyle = c; cx.lineWidth = 2.6; cx.lineCap = cx.lineJoin = 'round'; for (const s of strokes) { cx.beginPath(); s.forEach((p, i) => i ? cx.lineTo(...p) : cx.moveTo(...p)); if (s.length === 1) cx.lineTo(s[0][0] + .1, s[0][1]); cx.stroke(); } }
 function size() { const b = cv.getBoundingClientRect(), r = devicePixelRatio || 1; if (!b.width) return; const w = Math.round(b.width * r), h = Math.round(b.height * r); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } ink(); }
 const ro = new ResizeObserver(size); ro.observe($('paper'));
 const at = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-cv.addEventListener('pointerdown', e => { if (e.pointerType === 'pen') pen = true; if (pen && e.pointerType === 'touch' || cur) return; try { cv.setPointerCapture(e.pointerId); } catch {} cur = { id: e.pointerId, s: [at(e)] }; strokes.push(cur.s); ink(); });
-cv.addEventListener('pointermove', e => { if (!cur || e.pointerId !== cur.id) return; const a = cur.s[cur.s.length - 1], b = at(e); cur.s.push(b); cx.beginPath(); cx.moveTo(...a); cx.lineTo(...b); cx.stroke(); });
-for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { if (cur && e.pointerId === cur.id) cur = null; });
+// 擋掉 iPad 的長按選取、放大鏡、隨手寫和捲動，否則系統會中途搶走筆畫
+for (const t of ['touchstart', 'touchmove', 'touchend']) cv.addEventListener(t, e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+for (const t of ['selectstart', 'contextmenu', 'dragstart']) $('quiz').addEventListener(t, e => e.preventDefault());
+cv.addEventListener('pointerdown', e => {
+  const isPen = e.pointerType === 'pen';
+  if (isPen) { penAt = performance.now(); if (cur && !cur.pen) { strokes = strokes.filter(s => s !== cur.s); cur = null; } }
+  else if (e.pointerType === 'touch' && performance.now() - penAt < 3000) return;
+  if (cur) return;
+  e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
+  cur = { id: e.pointerId, pen: isPen, s: [at(e)] }; strokes.push(cur.s); ink();
+});
+cv.addEventListener('pointermove', e => {
+  if (!cur || e.pointerId !== cur.id) return;
+  if (cur.pen) penAt = performance.now();
+  const list = e.getCoalescedEvents ? e.getCoalescedEvents() : []; // 寫得快時，補上中間的點
+  cx.beginPath(); cx.moveTo(...cur.s[cur.s.length - 1]);
+  for (const p of list.length ? list : [e]) { const b = at(p); cur.s.push(b); cx.lineTo(...b); }
+  cx.stroke();
+});
+for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(t, e => { if (cur && e.pointerId === cur.id) { if (cur.pen) penAt = performance.now(); cur = null; } });
 on('undo', () => { strokes.pop(); ink(); }); on('wipe', () => { strokes = []; ink(); });
 
 // ---------- 網頁更新時，寫到一半的題目會接回來 ----------
