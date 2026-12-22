@@ -241,11 +241,12 @@ function build(ids, lv, n) {
   }
   return out;
 }
-const boxes = f => f.k === 'frac' ? 3 : f.k === 'ratio' ? 2 : 1;
+const boxes = f => f.k === 'ord' ? f.o.length : f.k === 'frac' ? 3 : f.k === 'ratio' ? 2 : 1;
 // 回傳 ok / bad / reduce（值對但沒化簡）/ empty
 function grade(f, s) {
   const v = s.map(x => (x == null ? '' : '' + x).trim());
   if (v.some(x => x && !/^(\d+\.?\d*|\.\d+)$/.test(x))) return v.includes('') && f.k !== 'frac' ? 'empty' : 'bad';
+  if (f.k === 'ord') return v.includes('') ? 'empty' : f.c.every((c, i) => c === +v[i]) ? 'ok' : 'bad';
   if (f.k === 'mc') return v[0] === '' ? 'empty' : +v[0] === f.i ? 'ok' : 'bad';
   if (f.k === 'num') return v[0] === '' ? 'empty' : Math.abs(+v[0] - f.v) < 1e-7 ? 'ok' : 'bad';
   if (f.k === 'ratio') { if (v.includes('')) return 'empty'; const [a, b] = v.map(Number); if (!a || !b) return 'bad'; return a * f.b !== b * f.a ? 'bad' : a === f.a ? 'ok' : 'reduce'; }
@@ -255,7 +256,7 @@ function grade(f, s) {
   if ((+w * +d + +n) * f.d !== f.n * +d) return 'bad';
   return +n === 0 || (gcd(+n, +d) === 1 && +d !== 1 && !(+w && +n > +d)) ? 'ok' : 'reduce';
 }
-const show = f => f.k === 'mc' ? f.o[f.i] : f.k === 'num' ? f.v + (f.u && ' ' + f.u) : f.k === 'ratio' ? `${f.a}：${f.b}` : F([f.n, f.d]) + (f.u && ' ' + f.u);
-const showIn = (f, s) => f.k === 'mc' ? (s[0] === '' || s[0] == null ? '沒有作答' : f.o[+s[0]]) : !s.some(x => x) ? '沒有作答' : f.k === 'ratio' ? `${s[0] || ' '}：${s[1] || ' '}` : f.k === 'frac' && s[1] && s[2] ? `{${s[0] ? s[0] + ' ' : ''}${s[1]}/${s[2]}}` : s.filter(Boolean).join(' ');
+const show = f => f.k === 'ord' ? f.c.map(i => f.o[i]).join(' → ') : f.k === 'mc' ? f.o[f.i] : f.k === 'num' ? f.v + (f.u && ' ' + f.u) : f.k === 'ratio' ? `${f.a}：${f.b}` : F([f.n, f.d]) + (f.u && ' ' + f.u);
+const showIn = (f, s) => f.k === 'ord' ? s.filter(x => x !== '').map(i => f.o[i]).join(' → ') || '沒有作答' : f.k === 'mc' ? (s[0] === '' || s[0] == null ? '沒有作答' : f.o[+s[0]]) : !s.some(x => x) ? '沒有作答' : f.k === 'ratio' ? `${s[0] || ' '}：${s[1] || ' '}` : f.k === 'frac' && s[1] && s[2] ? `{${s[0] ? s[0] + ' ' : ''}${s[1]}/${s[2]}}` : s.filter(Boolean).join(' ');
 G.MathGen = { UNITS, byId, make, build, boxes, grade, show, showIn, gcd };
 })(globalThis);

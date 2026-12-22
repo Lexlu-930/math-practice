@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>數學期末練習</title>
+<title>期末練習</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
-<meta name="apple-mobile-web-app-title" content="數學練習">
+<meta name="apple-mobile-web-app-title" content="期末練習">
 <meta name="theme-color" content="#ffd23f">
 <meta name="robots" content="noindex">
 <style>
@@ -50,6 +50,8 @@ button:disabled{opacity:.45;cursor:default}
 details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;min-height:48px}
 details ul{margin:0 0 14px;padding-left:1.2em}details li{margin-bottom:10px}
 .name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.name input{font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);width:9em;min-height:48px}
+.subs{margin:0 0 24px}.subs button{min-height:60px;font-size:20px;line-height:1.25}.subs small{display:block;font-size:14px;font-weight:400}
+.uh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}.uh h2{margin:0}
 /* 作答 */
 #quiz{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
 .hd{background:var(--sun);color:var(--onsun)}.hd .w{display:flex;align-items:center;gap:14px;max-width:none;min-height:60px}
@@ -73,10 +75,13 @@ details ul{margin:0 0 14px;padding-left:1.2em}details li{margin-bottom:10px}
 .pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pad button{font-size:23px;font-weight:500;min-height:54px;padding:0}
 .pad .sub{grid-column:span 4}
 .msg{padding:14px 18px;border-radius:12px;background:var(--soft)}.msg b{font-size:21px}.good b{color:var(--ok)}.no b{color:var(--red)}
-.sol{font-size:20px;margin:8px 0 0;padding-left:1.3em}.sol li{margin-bottom:4px}
+.sol{font-size:20px;margin:8px 0 0;padding-left:1.3em}.sol li{margin-bottom:4px}.sol li:only-child{list-style:none;margin-left:-1.3em}
 .paper{position:relative;border-left:1px solid var(--line);min-height:320px;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
 .paper canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .tools{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:1}.paper>.mut{position:absolute;top:22px;left:16px;pointer-events:none}
+.bank .play{grid-template-columns:minmax(0,1fr)}.bank .paper{display:none}.bank .left{max-width:860px;width:100%;margin-inline:auto}
+table{border-collapse:collapse;font-size:19px;margin:auto;background:var(--bg)}th,td{border:1.5px solid var(--mut);padding:8px 16px;text-align:center}th{background:var(--soft)}
+.ord{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center}.ord i{width:34px;height:34px;border:2px solid;border-radius:50%;display:grid;place-items:center;font:700 18px/1 "PingFang TC",sans-serif}
 /* 結果 */
 #done .top .w{grid-template-columns:minmax(0,1fr) auto;align-items:center}.score{font-size:clamp(64px,14vw,120px);line-height:1;font-weight:700;padding-block:26px}
 #rev{list-style:none;margin:0;padding:24px 0}#rev>li{border-bottom:1px solid var(--line);padding:16px 0}#rev .q{font-size:21px}#rev .fig svg{max-width:280px;margin:8px 0}
@@ -87,7 +92,7 @@ details ul{margin:0 0 14px;padding-left:1.2em}details li{margin-bottom:10px}
 
 <div id="home">
   <header class="top"><div class="w">
-    <div class="t"><h1>數學期末練習</h1><p>選好名字和單元，就可以開始。每次的數字都不一樣。</p><div class="kids" id="kids"></div></div>
+    <div class="t"><h1>期末練習</h1><p>選好名字、科目和單元，就可以開始。</p><div class="kids" id="kids"></div></div>
     <svg viewBox="0 0 520 300" aria-hidden="true">
       <g stroke="#1d2350" stroke-width="1" opacity=".13"><path d="M0 30H520M0 70H520M0 110H520M0 150H520M0 190H520M0 230H520M0 270H520M20 0V300M60 0V300M100 0V300M140 0V300M180 0V300M220 0V300M260 0V300M300 0V300M340 0V300M380 0V300M420 0V300M460 0V300M500 0V300"/></g>
       <path d="M20 300L100 150H220L280 300Z" fill="#fff"/><path d="M100 150V300H20Z" fill="#e9e6da"/>
@@ -99,7 +104,7 @@ details ul{margin:0 0 14px;padding-left:1.2em}details li{margin-bottom:10px}
     </svg>
   </div></header>
   <div class="w main">
-    <section><h2>要練哪些單元？</h2><div id="units"></div></section>
+    <section><div class="seg subs" id="subs"></div><div class="uh"><h2>要練哪些單元？</h2><button id="all"></button></div><div id="units"></div></section>
     <section class="set">
       <div><h2>難度</h2><div class="seg" id="lv"></div></div>
       <div><h2>題數</h2><div class="seg" id="cnt"></div></div>
@@ -125,13 +130,15 @@ details ul{margin:0 0 14px;padding-left:1.2em}details li{margin-bottom:10px}
 </div>
 
 <script src="engine.js"></script>
+<script src="bank.js"></script>
 <script>{
 const M = MathGen, $ = i => document.getElementById(i), KEY = 'mathp1';
 const LV = ['基礎', '習作', '進階', '混合'], CNT = [5, 10, 20];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fmt = s => esc(s).replace(/-/g, '−').replace(/=/g, '＝').replace(/\{(?:(\d+) )?(\d+)\/(\d+)\}/g, (_, w, n, d) => `<span class="fr">${w || ''}<span><span>${n}</span><span>${d}</span></span></span>`);
 const html = (e, h) => { e.innerHTML = h; };
-let S = { kid: '5', lv: 3, cnt: 10, pick: { 5: null, 6: null }, names: { 5: '五年級', 6: '六年級' }, ses: {}, dirty: {} };
+const SUB = { math: ['數學', { 5: '康軒版', 6: '康軒版' }], sci: ['自然', { 5: '翰林版', 6: '南一版' }], soc: ['社會', { 5: '南一版', 6: '南一版' }] };
+let S = { kid: '5', sub: 'math', lv: 3, cnt: 10, pick: { 5: null, 6: null }, names: { 5: '五年級', 6: '六年級' }, ses: {}, dirty: {} };
 try { S = Object.assign(S, window.savedRecords || JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
 const save = () => {
   const j = JSON.stringify(S);
@@ -166,47 +173,57 @@ sync('紀錄存在這台平板。');
 addEventListener('online', push);
 
 // ---------- 統計 ----------
-const mine = () => Object.values(S.ses).filter(s => s && s.kid === S.kid && Array.isArray(s.items)).sort((a, b) => a.t - b.t);
+const mine = () => Object.values(S.ses).filter(s => s && s.kid === S.kid && (s.sub || 'math') === S.sub && Array.isArray(s.items)).sort((a, b) => a.t - b.t);
 function stats() {
   const u = {}, need = {};
   for (const s of mine()) for (const i of s.items) { const k = String(i.k), id = k.split('/')[0]; (u[id] = u[id] || [0, 0])[1]++; if (i.ok) { u[id][0]++; if (need[k]) need[k]--; } else need[k] = 2; }
   return { u, weak: Object.keys(need).filter(k => need[k] > 0 && M.byId[k.split('/')[0]]) };
 }
-const units = () => M.UNITS.filter(u => u.g === +S.kid);
-const picked = () => S.pick[S.kid] || units().map(u => u.id);
+const units = () => M.UNITS.filter(u => u.g === +S.kid && (u.sub || 'math') === S.sub);
+const bank = () => S.sub !== 'math', pk = () => bank() ? S.kid + S.sub : S.kid;
+const picked = () => S.pick[pk()] || units().map(u => u.id);
 const mmss = s => Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒';
 
 // ---------- 首頁 ----------
 function home() {
   const st = stats(), sel = picked();
   html($('kids'), ['5', '6'].map(g => `<button data-g="${g}" aria-pressed="${S.kid === g}">${esc(S.names[g])}（${g === '5' ? '五上' : '六上'}）</button>`).join(''));
+  html($('subs'), Object.entries(SUB).map(([k, v]) => `<button data-s="${k}" aria-pressed="${S.sub === k}">${v[0]}<small>${v[1][S.kid]}</small></button>`).join(''));
+  $('all').textContent = sel.length === units().length ? '全部取消' : '全部選取';
   html($('units'), units().map(u => { const [o, t] = st.u[u.id] || [0, 0], p = t ? Math.round(o / t * 100) : 0; return `<button data-u="${u.id}" aria-pressed="${sel.includes(u.id)}"><i></i><span><b>第 ${u.n} 單元　${u.t}</b><span class="bar"><span style="width:${p}%"></span></span></span><span class="mut">${t ? `答對 ${p}%` : '還沒練'}</span></button>`; }).join(''));
   html($('lv'), LV.map((t, i) => `<button data-l="${i}" aria-pressed="${S.lv === i}">${t}</button>`).join(''));
   html($('cnt'), CNT.map(n => `<button data-n="${n}" aria-pressed="${S.cnt === n}">${n} 題</button>`).join(''));
   $('start').disabled = $('exam').disabled = !sel.length;
-  $('again').disabled = !st.weak.length; $('again').textContent = st.weak.length ? `錯題再練（${st.weak.length} 種題型）` : '錯題再練';
-  $('againNote').textContent = st.weak.length ? '同一種題型換數字再出，連續答對 2 次就會移除。' : '目前沒有需要再練的錯題。';
+  $('again').disabled = !st.weak.length; $('again').textContent = st.weak.length ? `錯題再練（${st.weak.length} ${bank() ? '題' : '種題型'}）` : '錯題再練';
+  $('againNote').textContent = st.weak.length ? bank() ? '答錯的題目會再出現，之後答對 2 次就會移除。' : '同一種題型換數字再出，連續答對 2 次就會移除。' : '目前沒有需要再練的錯題。';
   const all = mine(), n = all.reduce((a, s) => a + s.items.length, 0), ok = all.reduce((a, s) => a + s.items.filter(i => i.ok).length, 0), today = new Date().toDateString();
-  $('recT').textContent = S.names[S.kid] + '的練習紀錄';
+  $('recT').textContent = S.names[S.kid] + '的' + SUB[S.sub][0] + '練習紀錄';
   html($('nums'), [[all.filter(s => new Date(s.t).toDateString() === today).reduce((a, s) => a + s.items.length, 0), '今天寫的題數'], [n, '總題數'], [n ? Math.round(ok / n * 100) + '%' : '—', '答對率']].map(x => `<div><b>${x[0]}</b><span class="mut">${x[1]}</span></div>`).join(''));
   html($('log'), all.length ? all.slice(-30).reverse().map(s => { const d = new Date(s.t), bad = s.items.filter(i => !i.ok); return `<details><summary>${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}　${esc(s.mode)}　答對 ${s.items.length - bad.length}／${s.items.length} 題　<span class="mut">${mmss(+s.sec || 0)}</span></summary>${bad.length ? '<ul>' + bad.map(i => `<li>${fmt(i.q)}<br><span class="mut">寫的答案：${fmt(i.me)}　正確答案：${fmt(i.an)}</span></li>`).join('') + '</ul>' : '<p class="mut" style="padding-bottom:12px">這次全部答對。</p>'}</details>`; }).join('') : '<p class="mut">寫完第一回練習後，這裡會列出每次的成績和錯題。</p>');
   if (document.activeElement !== $('nm')) $('nm').value = S.names[S.kid];
 }
 const on = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) f(b.dataset, b); });
 on('kids', d => { S.kid = d.g; save(); home(); });
-on('units', d => { const p = picked(), i = p.indexOf(d.u); S.pick[S.kid] = i < 0 ? [...p, d.u] : p.filter(x => x !== d.u); save(); home(); });
+on('subs', d => { S.sub = d.s; save(); home(); });
+$('all').addEventListener('click', () => { S.pick[pk()] = picked().length === units().length ? [] : null; save(); home(); });
+on('units', d => { const p = picked(), i = p.indexOf(d.u); S.pick[pk()] = i < 0 ? [...p, d.u] : p.filter(x => x !== d.u); save(); home(); });
 on('lv', d => { S.lv = +d.l; save(); home(); });
 on('cnt', d => { S.cnt = +d.n; save(); home(); });
 on('nmSave', () => { const v = $('nm').value.trim(); if (!v) return; S.names[S.kid] = v; $('nm').blur(); mark('kid' + S.kid); home(); });
-on('start', () => begin(M.build(picked(), S.lv, S.cnt), LV[S.lv] + '練習', false));
-on('exam', () => begin(M.build(picked(), 3, 20), '模擬考', true));
-const retry = keys => begin(Array.from({ length: Math.min(10, Math.max(5, keys.length)) }, (_, i) => M.make(keys[i % keys.length])), '錯題再練', false);
+const build = (lv, n) => {
+  if (!bank()) return M.build(picked(), lv, n);
+  const weak = new Set(stats().weak), done = new Set(mine().flatMap(s => s.items.map(i => i.k)));
+  return M.buildBank(picked(), lv, n, k => weak.has(k) ? 2 : done.has(k) ? 0 : 1);
+};
+on('start', () => begin(build(S.lv, S.cnt), LV[S.lv] + '練習', false));
+on('exam', () => begin(build(3, 20), '模擬考', true));
+const retry = keys => begin(Array.from({ length: Math.min(10, Math.max(bank() ? 1 : 5, keys.length)) }, (_, i) => M.make(keys[i % keys.length])), '錯題再練', false);
 on('again', () => retry(stats().weak.sort(() => Math.random() - .5)));
 
 // ---------- 作答 ----------
 function begin(qs, mode, exam) {
-  run = { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kid: S.kid, mode, exam, qs, i: 0, sec: 0, in: qs.map(q => q.a.map(f => Array(M.boxes(f)).fill(''))), st: qs.map(() => ''), hint: false };
-  go('quiz'); draw();
+  run = { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kid: S.kid, sub: S.sub, mode, exam, qs, i: 0, sec: 0, in: qs.map(q => q.a.map(f => Array(M.boxes(f)).fill(''))), st: qs.map(() => ''), hint: false };
+  $('quiz').classList.toggle('bank', bank()); go('quiz'); draw();
 }
 function go(v) { view = v; for (const x of ['home', 'quiz', 'done']) $(x).hidden = x !== v; scrollTo(0, 0); clearInterval(tick); if (v === 'quiz') { size(); tick = setInterval(() => { if (!document.hidden) { run.sec++; clock(); } }, 1000); } if (v === 'home') home(); }
 const clock = () => { $('clock').textContent = run.exam ? Math.floor(run.sec / 60) + ':' + String(run.sec % 60).padStart(2, '0') : ''; };
@@ -215,17 +232,17 @@ function draw() {
   const q = run.qs[run.i], [u, l] = q.key.split('/'), un = M.byId[u];
   act = [0, q.a[0].k === 'frac' ? 1 : 0]; run.hint = false;
   $('tag').textContent = `第 ${un.n} 單元　${un.t}　${LV[l]}`;
-  html($('q'), fmt(q.q)); html($('fig'), q.fig ? q.fig + '<p class="mut" style="text-align:center">圖形僅供參考，以標示的數字為準</p>' : '');
+  html($('q'), fmt(q.q)); html($('fig'), q.fig ? q.fig + (bank() ? '' : '<p class="mut" style="text-align:center">圖形僅供參考，以標示的數字為準</p>') : '');
   html($('msg'), ''); strokes = []; ink(); dots(); clock(); boxes(); pad(); scrollTo(0, 0);
 }
 function dots() { $('pos').textContent = `${run.i + 1}／${run.qs.length}`; html($('dots'), run.st.map((s, i) => `<i class="${!run.exam && s ? (s === 'ok' ? 'o' : 'x') : i === run.i || run.exam && s ? 'n' : ''}"></i>`).join('')); }
 function boxes() {
   const q = run.qs[run.i], v = run.in[run.i], lock = !!run.st[run.i];
   const b = (f, i, ph) => `<button class="box ${!lock && act[0] === f && act[1] === i ? 'on' : ''}" data-f="${f}" data-i="${i}" ${lock ? 'disabled' : ''} aria-label="${ph || '答案'}">${esc(v[f][i]) || (ph ? `<small>${ph}</small>` : '&nbsp;')}</button>`;
-  html($('ans'), q.a.map((f, n) => f.k === 'mc' ? `<div class="opts">${f.o.map((o, i) => `<button class="opt" data-o="${i}" aria-pressed="${v[n][0] === String(i)}" ${lock ? 'disabled' : ''}>${fmt(o)}</button>`).join('')}</div>` : (f.k === 'frac' ? b(n, 0, '整數') + `<span class="fin">${b(n, 1, '分子')}<hr>${b(n, 2, '分母')}</span>` : f.k === 'ratio' ? b(n, 0, '前項') + '：' + b(n, 1, '後項') : b(n, 0)) + `<span>${esc(f.u || '')}</span>`).join(''));
+  html($('ans'), q.a.map((f, n) => f.k === 'ord' ? `<p class="mut">依照順序點選，再點一次可以取消。</p><div class="opts">${f.o.map((o, i) => { const p = v[n].indexOf(String(i)); return `<button class="opt ord" data-o="${i}" aria-pressed="${p >= 0}" ${lock ? 'disabled' : ''}><i>${p >= 0 ? p + 1 : ''}</i>${fmt(o)}</button>`; }).join('')}</div>` : f.k === 'mc' ? `<div class="opts">${f.o.map((o, i) => `<button class="opt" data-o="${i}" aria-pressed="${v[n][0] === String(i)}" ${lock ? 'disabled' : ''}>${fmt(o)}</button>`).join('')}</div>` : (f.k === 'frac' ? b(n, 0, '整數') + `<span class="fin">${b(n, 1, '分子')}<hr>${b(n, 2, '分母')}</span>` : f.k === 'ratio' ? b(n, 0, '前項') + '：' + b(n, 1, '後項') : b(n, 0)) + `<span>${esc(f.u || '')}</span>`).join(''));
 }
 function pad() {
-  const q = run.qs[run.i], mc = q.a[0].k === 'mc', done = run.st[run.i];
+  const q = run.qs[run.i], mc = /mc|ord/.test(q.a[0].k), done = run.st[run.i];
   if (done) return html($('pad'), `<button class="go sub" data-k="next">${run.i + 1 < run.qs.length ? '下一題' : '看成績'}</button>`);
   const k = ['7', '8', '9', '退格', '4', '5', '6', '清除', '1', '2', '3', '.', '0', '下一格'];
   html($('pad'), (mc ? '' : k.map(x => x === '下一格' ? (M.boxes(q.a[0]) > 1 ? `<button data-k="tab" style="grid-column:span 3;font-size:19px">下一格</button>` : '') : `<button data-k="${x}" ${x === '0' && M.boxes(q.a[0]) < 2 ? 'style="grid-column:span 4"' : /[退清]/.test(x) ? 'style="font-size:18px"' : ''}>${x}</button>`).join('')) + `<button class="go sub" data-k="ok">${run.exam ? '確定，下一題' : '對答案'}</button>`);
@@ -235,7 +252,7 @@ function type(k) {
   const q = run.qs[run.i], v = run.in[run.i], [f, i] = act;
   if (k === 'next') return next();
   if (k === 'ok') return run.st[run.i] ? next() : check();
-  if (run.st[run.i] || q.a[0].k === 'mc') return;
+  if (run.st[run.i] || /mc|ord/.test(q.a[0].k)) return;
   if (k === 'tab') act = [f, (i + 1) % M.boxes(q.a[f])];
   else if (k === '退格') v[f][i] = v[f][i].slice(0, -1);
   else if (k === '清除') v[f] = v[f].map(() => '');
@@ -243,7 +260,7 @@ function type(k) {
   boxes();
 }
 on('pad', d => type(d.k));
-on('ans', d => { if (run.st[run.i]) return; if (d.o != null) run.in[run.i][0][0] = d.o; else act = [+d.f, +d.i]; boxes(); });
+on('ans', d => { if (run.st[run.i]) return; if (run.qs[run.i].a[0].k === 'ord') { const v = run.in[run.i][0], p = v.indexOf(d.o); if (p < 0) v[v.indexOf('')] = d.o; else { v.splice(p, 1); v.push(''); } } else if (d.o != null) run.in[run.i][0][0] = d.o; else act = [+d.f, +d.i]; boxes(); });
 addEventListener('keydown', e => { if (view !== 'quiz' || e.metaKey || e.ctrlKey) return; const k = /^[\d.]$/.test(e.key) ? e.key : { Backspace: '退格', Enter: 'ok', Tab: 'tab' }[e.key]; if (!k || e.key === 'Tab' && M.boxes(run.qs[run.i].a[0]) < 2) return; e.preventDefault(); type(k); });
 function check() {
   const q = run.qs[run.i], g = q.a.map((f, n) => M.grade(f, run.in[run.i][n]));
@@ -258,8 +275,8 @@ function check() {
   dots(); boxes(); pad(); $('msg').scrollIntoView({ block: 'nearest' });
 }
 function store() {
-  const items = run.qs.flatMap((q, i) => run.st[i] ? [run.st[i] === 'ok' ? { k: q.key, ok: 1 } : { k: q.key, ok: 0, q: q.q + (q.fig ? '（有附圖）' : ''), me: M.showIn(q.a[0], run.in[i][0]), an: M.show(q.a[0]) }] : []);
-  if (items.length) { S.ses[run.id] = { kid: run.kid, t: S.ses[run.id] ? S.ses[run.id].t : Date.now(), mode: run.mode, sec: run.sec, items }; mark(run.id); }
+  const items = run.qs.flatMap((q, i) => run.st[i] ? [run.st[i] === 'ok' ? { k: q.key, ok: 1 } : { k: q.key, ok: 0, q: q.q + (q.fig ? '（有附圖表）' : ''), me: M.showIn(q.a[0], run.in[i][0]), an: M.show(q.a[0]) }] : []);
+  if (items.length) { S.ses[run.id] = { kid: run.kid, sub: run.sub, t: S.ses[run.id] ? S.ses[run.id].t : Date.now(), mode: run.mode, sec: run.sec, items }; mark(run.id); }
 }
 function next() { if (run.i + 1 < run.qs.length) { run.i++; draw(); } else finish(); }
 function finish() {

@@ -1,5 +1,5 @@
 {
-  "name": "數學期末練習", "short_name": "數學練習", "lang": "zh-Hant",
+  "name": "期末練習", "short_name": "期末練習", "lang": "zh-Hant",
   "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#ffd23f", "theme_color": "#ffd23f",
   "icons": [{ "src": "icon.png", "sizes": "1024x1024", "type": "image/png" }]
