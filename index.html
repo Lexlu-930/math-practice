@@ -54,7 +54,7 @@ details ul{margin:0 0 14px;padding-left:1.2em}details li{margin-bottom:10px}
 .uh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}.uh h2{margin:0}
 details details{border:0}details details summary{color:var(--blue);font-weight:700;display:inline-block;padding:10px 0}details .fig svg{max-width:280px;margin:8px 0}details .fig table{margin:8px 0}details .sol{margin-bottom:8px}
 /* 作答 */
-#quiz{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
+#quiz,#quiz *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#quiz{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
 .hd{background:var(--sun);color:var(--onsun)}.hd .w{display:flex;align-items:center;gap:14px;max-width:none;min-height:60px}
 .hd button{background:transparent;border-color:var(--onsun);min-height:44px}
 .dots{display:flex;gap:4px;flex:1}.dots i{flex:1;height:10px;border-radius:5px;background:#1d235033}.dots .o{background:#11734b}.dots .x{background:var(--redbg)}.dots .n{background:var(--onsun)}
@@ -114,7 +114,7 @@ table{border-collapse:collapse;font-size:19px;margin:auto;background:var(--bg)}t
   </div>
   <section class="rec"><div class="w"><h2 id="recT">練習紀錄</h2><div class="nums" id="nums"></div><div id="log"></div>
     <div class="name"><label for="nm">顯示的名字</label><input id="nm" maxlength="10" autocomplete="off"><button id="nmSave">儲存名字</button></div>
-    <p class="mut" id="sync" style="margin-top:14px"></p></div></section>
+    <p class="mut" id="sync" style="margin-top:14px"></p><p class="mut" id="ver"></p></div></section>
 </div>
 
 <div id="quiz" hidden>
@@ -311,6 +311,7 @@ const at = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.le
 // 擋掉 iPad 的長按選取、放大鏡、隨手寫和捲動，否則系統會中途搶走筆畫
 for (const t of ['touchstart', 'touchmove', 'touchend']) cv.addEventListener(t, e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
 for (const t of ['selectstart', 'contextmenu', 'dragstart']) $('quiz').addEventListener(t, e => e.preventDefault());
+document.addEventListener('selectionchange', () => { if (view !== 'quiz') return; const s = getSelection(); if (s && !s.isCollapsed) s.removeAllRanges(); }); // 萬一還是選到，立刻取消
 cv.addEventListener('pointerdown', e => {
   const isPen = e.pointerType === 'pen';
   if (isPen) { penAt = performance.now(); if (cur && !cur.pen) { strokes = strokes.filter(s => s !== cur.s); cur = null; } }
@@ -335,6 +336,16 @@ const boot = d => { if (d && d.run && d.view === 'quiz') { run = d.run; go('quiz
 const hot = window.claude && claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ run, view }));
 home(); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }</script><script>
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+document.getElementById('ver').textContent = '版本 5';
+if ('serviceWorker' in navigator) {
+  // 有新版就自動換上；作答中不打斷，回到首頁才換
+  const sw = navigator.serviceWorker, home = document.getElementById('home'); let had = !!sw.controller, fresh = false;
+  const swap = () => { if (fresh && !home.hidden && document.activeElement.tagName !== 'INPUT') { fresh = false; location.reload(); } };
+  sw.addEventListener('controllerchange', () => { if (had) { fresh = true; swap(); } had = true; });
+  new MutationObserver(swap).observe(home, { attributes: true, attributeFilter: ['hidden'] });
+  document.addEventListener('focusout', () => setTimeout(swap, 300));
+  const check = () => sw.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+  check(); document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+}
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 </script></body></html>
