@@ -61,7 +61,7 @@ details details{border:0}details details summary{color:var(--blue);font-weight:7
 .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .left{padding:20px max(16px,2.4vw) 28px;display:grid;gap:16px;align-content:start}
 .q{font-size:25px;line-height:1.75}
-.fig svg{display:block;width:100%;max-width:380px;margin:auto}
+.fig svg{overflow:visible;display:block;width:100%;max-width:380px;margin:auto}
 .f{fill:light-dark(#ffe48a,#b98d12);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.wf{fill:var(--bg)}
 .fig .w{fill:var(--bg);stroke:var(--ink);stroke-width:2;max-width:none;padding:0;margin:0}.l{stroke:var(--ink);stroke-width:2;fill:none}.d{stroke:var(--red);stroke-width:2;stroke-dasharray:6 5}.p{fill:var(--ink)}
 .fig text{fill:var(--ink);font:600 16px "Noto Sans TC","PingFang TC",sans-serif}
@@ -336,7 +336,7 @@ const boot = d => { if (d && d.run && d.view === 'quiz') { run = d.run; go('quiz
 const hot = window.claude && claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ run, view }));
 home(); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }</script><script>
-document.getElementById('ver').textContent = '版本 5';
+document.getElementById('ver').textContent = '版本 6';
 if ('serviceWorker' in navigator) {
   // 有新版就自動換上；作答中不打斷，回到首頁才換
   const sw = navigator.serviceWorker, home = document.getElementById('home'); let had = !!sw.controller, fresh = false;
