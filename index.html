@@ -6,10 +6,10 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <meta name="apple-mobile-web-app-title" content="期末練習">
-<meta name="theme-color" content="#ffd23f">
+<meta name="theme-color" content="#bfe1f8">
 <meta name="robots" content="noindex">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#171a33);--ink:light-dark(#1d2350,#f3f1e6);--mut:light-dark(#5a5f80,#b3b6d0);--sun:light-dark(#ffd23f,#e0ae1c);--onsun:#1d2350;--red:light-dark(#d93a1c,#ff8a6b);--redbg:#d93a1c;--blue:light-dark(#2657d9,#8fb0ff);--line:light-dark(#d5d8e6,#3b406a);--soft:light-dark(#fff6d6,#242848);--ok:light-dark(#11734b,#6fdca8);--grid:light-dark(#e3e8f7,#2a2f57)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171a33);--ink:light-dark(#1d2350,#f3f1e6);--mut:light-dark(#5a5f80,#b3b6d0);--sun:light-dark(#ffd23f,#e0ae1c);--top:light-dark(#bfe1f8,#7fb2d6);--onsun:#1d2350;--red:light-dark(#d93a1c,#ff8a6b);--redbg:#d93a1c;--blue:light-dark(#2657d9,#8fb0ff);--line:light-dark(#d5d8e6,#3b406a);--soft:light-dark(#edf6fd,#242848);--ok:light-dark(#11734b,#6fdca8);--grid:light-dark(#e3e8f7,#2a2f57)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}
@@ -27,7 +27,7 @@ button:disabled{opacity:.45;cursor:default}
 [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
 .mut{color:var(--mut);font-size:15px}
 /* 首頁 */
-.top{background:var(--sun);color:var(--onsun);overflow:hidden}
+.top{background:var(--top);color:var(--onsun);overflow:hidden}
 .top .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:20px}
 .top .t{padding-block:36px}.top p{margin-top:10px;max-width:26em}
 .top svg{width:100%;display:block;align-self:end}
@@ -55,7 +55,7 @@ details ul{margin:0 0 14px;padding-left:1.2em}details li{margin-bottom:10px}
 details details{border:0}details details summary{color:var(--blue);font-weight:700;display:inline-block;padding:10px 0}details .fig svg{max-width:280px;margin:8px 0}details .fig table{margin:8px 0}details .sol{margin-bottom:8px}
 /* 作答 */
 #quiz,#quiz *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#quiz{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
-.hd{background:var(--sun);color:var(--onsun)}.hd .w{display:flex;align-items:center;gap:14px;max-width:none;min-height:60px}
+.hd{background:var(--top);color:var(--onsun)}.hd .w{display:flex;align-items:center;gap:14px;max-width:none;min-height:60px}
 .hd button{background:transparent;border-color:var(--onsun);min-height:44px}
 .dots{display:flex;gap:4px;flex:1}.dots i{flex:1;height:10px;border-radius:5px;background:#1d235033}.dots .o{background:#11734b}.dots .x{background:var(--redbg)}.dots .n{background:var(--onsun)}
 .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -94,14 +94,34 @@ table{border-collapse:collapse;font-size:19px;margin:auto;background:var(--bg)}t
 <div id="home">
   <header class="top"><div class="w">
     <div class="t"><h1>期末練習</h1><p>選好名字、科目和單元，就可以開始。</p><div class="kids" id="kids"></div></div>
-    <svg viewBox="0 0 520 300" aria-hidden="true">
-      <g stroke="#1d2350" stroke-width="1" opacity=".13"><path d="M0 30H520M0 70H520M0 110H520M0 150H520M0 190H520M0 230H520M0 270H520M20 0V300M60 0V300M100 0V300M140 0V300M180 0V300M220 0V300M260 0V300M300 0V300M340 0V300M380 0V300M420 0V300M460 0V300M500 0V300"/></g>
-      <path d="M20 300L100 150H220L280 300Z" fill="#fff"/><path d="M100 150V300H20Z" fill="#e9e6da"/>
-      <path d="M100 150V300" stroke="#d93a1c" stroke-width="4" stroke-dasharray="10 8"/>
-      <g transform="translate(-16 -8)"><path d="M410 190V300A110 110 0 1 1 520 190Z" fill="#2657d9"/><path d="M410 300V190H520A110 110 0 0 1 410 300Z" fill="#d93a1c" transform="translate(10 6)"/>
-      <path d="M410 80A110 110 0 0 1 520 190H410Z" fill="#4a78ee"/></g>
-      <path d="M205 60V150A48 16 0 0 0 301 150V60Z" fill="#1d2350"/><path d="M270 73V164A48 16 0 0 0 301 150V60Z" fill="#11163a"/><ellipse cx="253" cy="60" rx="48" ry="16" fill="#4c548f"/>
-      <path d="M60 130L120 30L160 130Z" fill="#d93a1c"/><path d="M120 30L160 130H112Z" fill="#b32a10"/>
+    <svg viewBox="0 0 520 300" role="img" aria-label="天竺鼠斑斑，旁邊有數學、自然、社會的圖案">
+      <path d="M0 30H520M0 70H520M0 110H520M0 150H520M0 190H520M0 230H520M0 270H520M20 0V300M60 0V300M100 0V300M140 0V300M180 0V300M220 0V300M260 0V300M300 0V300M340 0V300M380 0V300M420 0V300M460 0V300M500 0V300" stroke="#1d2350" opacity=".13"/>
+      <!-- 數學：圓與扇形、三角形的高、圓柱 -->
+      <path d="M52 62V22A40 40 0 1 0 92 62Z" fill="#2657d9"/><path d="M59 55V15A40 40 0 0 1 99 55Z" fill="#d93a1c"/>
+      <path d="M112 112L150 40L196 112Z" fill="#fff"/><path d="M150 48V112" stroke="#d93a1c" stroke-width="3" stroke-dasharray="7 5"/><path d="M150 103h9v9" fill="none" stroke="#1d2350" stroke-width="2"/>
+      <path d="M10 200V278A28 10 0 0 0 66 278V200Z" fill="#1d2350"/><path d="M48 207V287A28 10 0 0 0 66 278V200Z" fill="#11163a"/><ellipse cx="38" cy="200" rx="28" ry="10" fill="#4c548f"/>
+      <!-- 自然：太陽、磁鐵、植物、燒杯 -->
+      <path d="M238 10v11M238 71v11M202 46h11M263 46h11M212.500 20.500l8 8M255.500 63.500l8 8M263.500 20.500l-8 8M220.500 63.500l-8 8" stroke="#d93a1c" stroke-width="5" stroke-linecap="round"/><circle cx="238" cy="46" r="18" fill="#d93a1c"/>
+      <g transform="rotate(18 352 60)" fill="none" stroke-width="16"><path d="M332 88V56A20 20 0 0 1 372 56V88" stroke="#d93a1c"/><path d="M332 74V90M372 74V90" stroke="#fff"/></g>
+      <g transform="translate(74 50) scale(.84)"><path d="M424 298V226" stroke="#11734b" stroke-width="6"/><path d="M424 256Q392 254 388 222Q420 222 424 256ZM424 238Q456 234 458 202Q426 204 424 238Z" fill="#1f9464"/></g>
+      <path d="M462 214H510M468 214V286Q468 296 478 296H496Q506 296 506 286V214" fill="#fff" stroke="#1d2350" stroke-width="4" stroke-linecap="round"/><path d="M470 250H504V286Q504 294 496 294H478Q470 294 470 286Z" fill="#4a78ee"/><circle cx="480" cy="266" r="4" fill="#fff"/><circle cx="493" cy="278" r="3" fill="#fff"/>
+      <!-- 社會：投票箱、臺灣 -->
+      <path d="M32 118H56V146H32Z" fill="#fff" stroke="#1d2350" stroke-width="2.500" transform="rotate(-8 44 132)"/><path d="M37 128l5 5l9 -10" fill="none" stroke="#d93a1c" stroke-width="3" stroke-linecap="round" transform="rotate(-8 44 132)"/><path d="M12 142H76V180H12Z" fill="#2657d9"/><path d="M8 138H80V148H8Z" fill="#4a78ee"/><path d="M26 143H62" stroke="#1d2350" stroke-width="3" stroke-linecap="round"/>
+      <path d="M463 22L477 32L472 46L465 68L452 110L442 142L434 127L421 116L415 100L417 83L426 64L431 52L443 34L451 26Z" fill="#1f9464" stroke="#fff" stroke-width="4" stroke-linejoin="round" transform="translate(22 6)"/><path d="M466 90Q452 72 452 63A14 14 0 0 1 480 63Q480 72 466 90Z" fill="#d93a1c" stroke="#fff" stroke-width="2.500"/><circle cx="466" cy="63" r="5" fill="#fff"/>
+      <!-- 斑斑 -->
+      <path d="M78 300Q66 240 104 208Q150 172 230 180L300 300Z" fill="#23222a"/><path d="M78 300Q66 240 104 208Q112 202 120 198Q104 246 122 300Z" fill="#fbf6ea"/><path d="M92 300Q92 270 122 268Q152 270 154 300Z" fill="#f0a35c"/>
+      <path d="M150 214Q172 198 200 202M146 232Q168 218 192 220" stroke="#4a4854" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M150 182Q178 172 214 180Q222 200 200 212Q168 216 150 182Z" fill="#c9762b"/>
+      <path d="M218 190Q214 118 302 112Q390 118 386 190Q392 250 360 300H236Q206 250 218 190Z" fill="#23222a"/>
+      <g transform="translate(236 146) rotate(-26) scale(.86) translate(-240 -140)"><path d="M240 134C220 126 188 136 172 160C162 176 170 188 182 184C188 196 202 192 206 188C216 192 228 182 234 168Z" fill="#23222a" stroke="#4a4854" stroke-width="2.500" stroke-linejoin="round"/><path d="M226 146C208 144 192 152 183 166C179 174 186 176 192 172C198 180 206 176 210 172C216 172 224 162 226 146Z" fill="#5b4d54"/></g>
+      <g transform="translate(368 146) rotate(26) scale(.86) translate(-364 -140)"><path d="M364 134C384 126 416 136 432 160C442 176 434 188 422 184C416 196 402 192 398 188C388 192 376 182 370 168Z" fill="#23222a" stroke="#4a4854" stroke-width="2.500" stroke-linejoin="round"/><path d="M378 146C396 144 412 152 421 166C425 174 418 176 412 172C406 180 398 176 394 172C388 172 380 162 378 146Z" fill="#5b4d54"/></g>
+      <path d="M302 300Q236 302 222 262Q214 232 240 204Q262 178 274 136L264 122L280 120L278 100L294 112L304 92L312 112L328 102L326 122L340 124L330 138Q340 178 364 204Q390 232 382 262Q368 302 302 300Z" fill="#fbf6ea"/>
+      <path d="M278 128L258 136Q230 160 224 196Q216 222 228 236L238 228L246 238L256 228Q276 226 280 204Q282 184 272 170Q270 150 278 128Z" fill="#d98232"/>
+      <ellipse cx="258" cy="204" rx="15" ry="17" fill="#15141b"/><ellipse cx="346" cy="204" rx="15" ry="17" fill="#15141b"/><circle cx="263" cy="197" r="5" fill="#fff"/><circle cx="351" cy="197" r="5" fill="#fff"/><circle cx="253" cy="211" r="2.500" fill="#fff"/><circle cx="341" cy="211" r="2.500" fill="#fff"/>
+      <ellipse cx="242" cy="247" rx="12" ry="7" fill="#f7c3bd"/><ellipse cx="362" cy="240" rx="12" ry="7" fill="#f7c3bd"/>
+      <path d="M302 246Q284 240 286 230Q302 220 318 230Q320 240 302 246Z" fill="#ec9a95"/><path d="M302 246V256M302 256Q290 268 280 258M302 256Q314 268 324 258" fill="none" stroke="#7a4a48" stroke-width="3" stroke-linecap="round"/>
+      <path d="M232 250L186 242M234 260L190 264M372 250L402 244M370 260L400 264" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>
+      <path d="M252 300Q252 282 268 282Q284 282 284 300ZM320 300Q320 282 336 282Q352 282 352 300Z" fill="#f7c3bd"/>
     </svg>
   </div></header>
   <div class="w main">
@@ -345,7 +365,7 @@ const boot = d => { if (d && d.run && d.view === 'quiz') { run = d.run; go('quiz
 const hot = window.claude && claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ run, view }));
 home(); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }</script><script>
-document.getElementById('ver').textContent = '版本 7';
+document.getElementById('ver').textContent = '版本 8';
 if ('serviceWorker' in navigator) {
   // 有新版就自動換上；作答中不打斷，回到首頁才換
   const sw = navigator.serviceWorker, home = document.getElementById('home'); let had = !!sw.controller, fresh = false;

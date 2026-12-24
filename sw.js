@@ -1,5 +1,5 @@
 // 離線用：檔案整組存進快取；有新版時整組換掉，不會新舊混用
-const CACHE = 'math2-aeb36fdbf3', FILES = ['./', 'index.html', 'engine.js', 'bank.js', 'manifest.webmanifest', 'icon.png'];
+const CACHE = 'math2-bd8ee502ef', FILES = ['./', 'index.html', 'engine.js', 'bank.js', 'manifest.webmanifest', 'icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const ks = (await caches.keys()).filter(k => /^math2?-/.test(k) && k !== CACHE);

@@ -1,6 +1,6 @@
 {
   "name": "期末練習", "short_name": "期末練習", "lang": "zh-Hant",
   "start_url": "./", "scope": "./", "display": "standalone",
-  "background_color": "#ffd23f", "theme_color": "#ffd23f",
+  "background_color": "#bfe1f8", "theme_color": "#bfe1f8",
   "icons": [{ "src": "icon.png", "sizes": "1024x1024", "type": "image/png" }]
 }
