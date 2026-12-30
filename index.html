@@ -365,7 +365,7 @@ const boot = d => { if (d && d.run && d.view === 'quiz') { run = d.run; go('quiz
 const hot = window.claude && claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ run, view }));
 home(); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }</script><script>
-document.getElementById('ver').textContent = '版本 9';
+document.getElementById('ver').textContent = '版本 10';
 if ('serviceWorker' in navigator) {
   // 有新版就自動換上；作答中不打斷，回到首頁才換
   const sw = navigator.serviceWorker, home = document.getElementById('home'); let had = !!sw.controller, fresh = false;
