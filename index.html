@@ -94,7 +94,7 @@ table{border-collapse:collapse;font-size:19px;margin:auto;background:var(--bg)}t
 
 <div id="home">
   <header class="top"><div class="w">
-    <div class="t"><h1>小學期末練習</h1><p>選好名字、科目和單元，就可以開始。</p><div class="kids" id="kids"></div><p class="tip" id="tip"></p><div class="name" id="nmBox" hidden><label for="nm">顯示的名字</label><input id="nm" maxlength="10" autocomplete="off"><button id="nmSave">儲存名字</button></div></div>
+    <div class="t"><h1>小學期末練習</h1><p>選好名字、科目和單元，就可以開始。</p><div class="kids" id="kids"></div><p class="tip" id="tip">要換名字，先選年級，再按<button>改名字</button></p><div class="name" id="nmBox" hidden><label for="nm">顯示的名字</label><input id="nm" maxlength="10" autocomplete="off"><button id="nmSave">儲存名字</button></div></div>
     <svg viewBox="0 0 520 300" role="img" aria-label="天竺鼠斑斑，旁邊有數學、自然、社會的圖案">
       <path d="M0 30H520M0 70H520M0 110H520M0 150H520M0 190H520M0 230H520M0 270H520M20 0V300M60 0V300M100 0V300M140 0V300M180 0V300M220 0V300M260 0V300M300 0V300M340 0V300M380 0V300M420 0V300M460 0V300M500 0V300" stroke="#1d2350" opacity=".13"/>
       <!-- 數學：圓與扇形、三角形的高、圓柱 -->
@@ -159,7 +159,7 @@ const LV = ['基礎', '習作', '進階', '混合'], CNT = [5, 10, 20];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fmt = s => esc(s).replace(/-/g, '−').replace(/=/g, '＝').replace(/\{(?:(\d+) )?(\d+)\/(\d+)\}/g, (_, w, n, d) => `<span class="fr">${w || ''}<span><span>${n}</span><span>${d}</span></span></span>`);
 const html = (e, h) => { e.innerHTML = h; };
-const SUB = { math: ['數學', { 4: '翰林版', 5: '康軒版', 6: '康軒版' }], sci: ['自然', { 4: '康軒版', 5: '翰林版', 6: '南一版' }], soc: ['社會', { 4: '南一版', 5: '南一版', 6: '南一版' }] };
+const SUB = { math: ['數學', { 4: '翰林版', 5: '康軒版', 6: '康軒版' }], sci: ['自然', { 4: '康軒版', 5: '翰林版', 6: '南一版' }], soc: ['社會', { 4: '南一版', 5: '南一版', 6: '南一版' }], chi: ['國語', { 4: '康軒版', 5: '南一版', 6: '南一版' }] };
 const GR = { 4: '四上', 5: '五上', 6: '六上' }, NM = { 4: '四年級', 5: '五年級', 6: '六年級' };
 let S = { kid: '5', sub: 'math', lv: 3, cnt: 10, pick: {}, names: {}, ses: {}, dirty: {} };
 try { S = Object.assign(S, window.savedRecords || JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
@@ -209,14 +209,13 @@ const picked = () => S.pick[pk()] || units().map(u => u.id);
 const mmss = s => Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒';
 
 const steps = s => `<ol class="sol">${s.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>`;
-// 紀錄裡的解答：數學存在紀錄中；自然、社會用題號從題庫找回來。舊的數學紀錄沒有存，就不顯示
+// 紀錄裡的解答：數學存在紀錄中；自然、社會、國語用題號從題庫找回來。舊的數學紀錄沒有存，就不顯示
 const how = i => { const u = M.byId[String(i.k).split('/')[0]], q = u && u.sub ? M.make(i.k) : i; return q && Array.isArray(q.s) ? `<details><summary>看解答</summary>${q.fig ? `<div class="fig">${q.fig}</div>` : ''}${steps(q.s)}</details>` : ''; };
 
 // ---------- 首頁 ----------
 function home() {
   const st = stats(), sel = picked();
   html($('kids'), Object.keys(GR).map(g => `<button data-g="${g}" aria-pressed="${S.kid === g}">${esc(S.names[g])}（${GR[g]}）</button>`).join(''));
-  html($('tip'), S.names[S.kid] === NM[S.kid] ? `「${NM[S.kid]}」可以改成小朋友的名字。先選年級，再按<button>改名字</button>` : `要換名字，先選年級，再按<button>改名字</button>`);
   html($('subs'), Object.entries(SUB).map(([k, v]) => `<button data-s="${k}" aria-pressed="${S.sub === k}">${v[0]}<small>${v[1][S.kid]}</small></button>`).join(''));
   $('all').textContent = sel.length === units().length ? '全部取消' : '全部選取';
   html($('units'), units().map(u => { const [o, t] = st.u[u.id] || [0, 0], p = t ? Math.round(o / t * 100) : 0; return `<button data-u="${u.id}" aria-pressed="${sel.includes(u.id)}"><i></i><span><b>第 ${u.n} 單元　${u.t}</b><span class="bar"><span style="width:${p}%"></span></span></span><span class="mut">${t ? `答對 ${p}%` : '還沒練'}</span></button>`; }).join(''));
@@ -232,11 +231,11 @@ function home() {
   if (document.activeElement !== $('nm')) $('nm').value = S.names[S.kid];
   wipeBox(false);
 }
-// 清除紀錄：只清目前選的年級（三科一起），名字、單元設定和另一個年級都不動
+// 清除紀錄：只清目前選的年級（四科一起），名字、單元設定和另一個年級都不動
 const kidSes = () => Object.keys(S.ses).filter(id => S.ses[id] && S.ses[id].kid === S.kid);
 function wipeBox(ask) {
   const n = kidSes().length, who = `${esc(S.names[S.kid])}（${GR[S.kid]}）`;
-  html($('wipeBox'), db ? '' : ask ? `<div role="alert"><p><b>要清掉 ${who} 的全部練習紀錄嗎？</b></p><p>數學、自然、社會共 ${n} 次練習，錯題也會一起清掉。清掉後無法復原。</p><div class="row" style="margin-top:12px"><button data-w="no">取消</button><button data-w="yes" style="color:var(--red)">確定清除</button></div></div>` : `<button data-w="ask"${n ? '' : ' disabled'}>清除 ${who} 的紀錄</button>`);
+  html($('wipeBox'), db ? '' : ask ? `<div role="alert"><p><b>要清掉 ${who} 的全部練習紀錄嗎？</b></p><p>國語、數學、自然、社會共 ${n} 次練習，錯題也會一起清掉。清掉後無法復原。</p><div class="row" style="margin-top:12px"><button data-w="no">取消</button><button data-w="yes" style="color:var(--red)">確定清除</button></div></div>` : `<button data-w="ask"${n ? '' : ' disabled'}>清除 ${who} 的紀錄</button>`);
 }
 const on = (id, f) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) f(b.dataset, b); });
 on('kids', d => { $('nm').blur(); $('nmBox').hidden = true; S.kid = d.g; save(); home(); });
@@ -369,7 +368,7 @@ const boot = d => { if (d && d.run && d.view === 'quiz') { run = d.run; go('quiz
 const hot = window.claude && claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ run, view }));
 home(); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }</script><script>
-document.getElementById('ver').textContent = '版本 13';
+document.getElementById('ver').textContent = '版本 14';
 if ('serviceWorker' in navigator) {
   // 有新版就自動換上；作答中不打斷，回到首頁才換
   const sw = navigator.serviceWorker, home = document.getElementById('home'); let had = !!sw.controller, fresh = false;
