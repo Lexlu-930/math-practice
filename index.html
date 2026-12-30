@@ -159,11 +159,12 @@ const LV = ['基礎', '習作', '進階', '混合'], CNT = [5, 10, 20];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fmt = s => esc(s).replace(/-/g, '−').replace(/=/g, '＝').replace(/\{(?:(\d+) )?(\d+)\/(\d+)\}/g, (_, w, n, d) => `<span class="fr">${w || ''}<span><span>${n}</span><span>${d}</span></span></span>`);
 const html = (e, h) => { e.innerHTML = h; };
-const SUB = { math: ['數學', { 4: '翰林版', 5: '康軒版', 6: '康軒版' }], sci: ['自然', { 4: '康軒版', 5: '翰林版', 6: '南一版' }], soc: ['社會', { 4: '南一版', 5: '南一版', 6: '南一版' }], chi: ['國語', { 4: '康軒版', 5: '南一版', 6: '南一版' }] };
-const GR = { 4: '四上', 5: '五上', 6: '六上' }, NM = { 4: '四年級', 5: '五年級', 6: '六年級' };
+const SUB = { math: ['數學', { 3: '南一版', 5: '康軒版', 6: '康軒版' }], sci: ['自然', { 3: '南一版', 5: '翰林版', 6: '南一版' }], soc: ['社會', { 3: '翰林版', 5: '南一版', 6: '南一版' }], chi: ['國語', { 3: '康軒版', 5: '南一版', 6: '南一版' }] };
+const GR = { 3: '三上', 5: '五上', 6: '六上' }, NM = { 3: '三年級', 5: '五年級', 6: '六年級' };
 let S = { kid: '5', sub: 'math', lv: 3, cnt: 10, pick: {}, names: {}, ses: {}, dirty: {} };
 try { S = Object.assign(S, window.savedRecords || JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
-S.names = { ...NM, ...S.names }; // 舊紀錄沒有四年級的名字，在這裡補上
+S.names = { ...NM, ...S.names }; // 舊紀錄沒有新年級的名字，在這裡補上
+if (!GR[S.kid]) S.kid = Object.keys(GR)[0]; // 之前選的年級已經拿掉（四年級）時改選第一個；四年級的舊紀錄留著不刪
 const save = () => {
   const j = JSON.stringify(S);
   try { localStorage.setItem(KEY, j); } catch {}
@@ -368,7 +369,7 @@ const boot = d => { if (d && d.run && d.view === 'quiz') { run = d.run; go('quiz
 const hot = window.claude && claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ run, view }));
 home(); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }</script><script>
-document.getElementById('ver').textContent = '版本 14';
+document.getElementById('ver').textContent = '版本 15';
 if ('serviceWorker' in navigator) {
   // 有新版就自動換上；作答中不打斷，回到首頁才換
   const sw = navigator.serviceWorker, home = document.getElementById('home'); let had = !!sw.controller, fresh = false;
